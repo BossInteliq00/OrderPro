@@ -2,280 +2,1425 @@
 <html lang="kk">
 <head>
 <meta charset="UTF-8">
-<title>OrderPro</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="icon" href="img8.jpeg" type="img8.jpeg">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0,
+      maximum-scale=1.0, user-scalable=no">
+
+<title>MULT архив — Демо трейлер</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; margin:0; padding:0;}
-body {
-  font-family: 'Roboto', sans-serif;
-  background: linear-gradient(-45deg, #1e3c72, #6a11cb, #00b09b, #ff4e50);
-  background-size: 400% 400%;
-  animation: gradientBG 20s ease infinite;
-  color: #fff;
-  min-height: 100vh;
-}
-@keyframes gradientBG {
-  0% {background-position:0% 50%;}
-  50% {background-position:100% 50%;}
-  100% {background-position:0% 50%;}
-}
-.main { max-width:1200px; margin:auto; padding:30px 15px; text-align:center;}
-
-/* ===== Логотип ===== */
-.logo-container {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  margin:20px 0;
-}
-.logo-circle {
-  width:120px;
-  height:120px;
-  border-radius:50%;
-  background: linear-gradient(135deg, #00c6ff, #0072ff, #6a11cb);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow:0 10px 30px rgba(0,0,0,0.5);
-  animation: rotateLogo 10s linear infinite;
-  overflow:hidden;
-}
-.logo-text {
-  font-size:60px;
-  font-weight:bold;
-  color:white;
-  text-shadow: 0 0 15px rgba(255,255,255,0.7);
-  animation: glow 2s ease-in-out infinite alternate;
-}
-.logo-title {
-  margin-top:12px;
-  font-size:24px;
-  font-weight:700;
-  color:white;
-  text-shadow: 0 0 10px rgba(0,0,0,0.5);
-  letter-spacing:2px;
-}
-@keyframes rotateLogo {0% { transform: rotate(0deg);} 100% { transform: rotate(360deg);}}
-@keyframes glow {0% { text-shadow: 0 0 15px rgba(255,255,255,0.7);} 100% { text-shadow: 0 0 30px rgba(255,255,255,1);}}
-
-/* ===== Карусель ===== */
-.carousel {
-  width:400px;
-  height:250px;
-  overflow:hidden;
-  margin:20px auto;
-  border-radius:15px;
-  box-shadow:0 5px 20px rgba(0,0,0,0.5);
-}
-.carousel-track {
-  display:flex;
-  width:max-content;
-  transition: transform 1s ease-in-out;
-}
-.carousel-track img {
-  width:400px;
-  height:250px;
-  object-fit:cover;
-  flex-shrink:0;
-  border-radius:15px;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-/* ===== Қосымша мүмкіндіктер ===== */
-.extra-features {
-  display:flex;
-  flex-wrap:wrap;
-  gap:20px;
-  justify-content:center;
-  margin-top:25px;
-}
-.feature-btn {
-  background: rgba(0,0,0,0.65);
-  padding:20px;
-  border-radius:18px;
-  cursor:pointer;
-  width:200px;
-  transition: all 0.3s;
-  text-align:center;
-  box-shadow: 0 5px 25px rgba(0,0,0,0.5);
-}
-.feature-btn:hover { transform: translateY(-5px); background: rgba(0,0,0,0.8); }
-.feature-btn span { font-size:28px; display:block; margin-bottom:10px; }
-.feature-btn p { font-size:14px; color:#00ff00; }
-
-/* ===== Card ===== */
-.card {
-  background: rgba(0,0,0,0.65);
-  backdrop-filter: blur(12px);
-  border-radius:25px;
-  padding:30px;
-  margin:30px auto;
-  max-width:750px;
-  box-shadow:0 8px 40px rgba(0,0,0,0.4);
-}
-.card iframe {
-  width:100%;
-  height:450px;
-  border-radius:15px;
-  border:2px solid rgba(255,255,255,0.4);
-  margin-top:20px;
+html,body{
+    width:100%;
+    height:100%;
 }
 
-/* ===== Footer ===== */
-footer { text-align:center; opacity:0.8; font-size:13px; margin:30px; color:#fff; }
+body{
+    font-family:'Rubik',sans-serif;
+    color:white;
+    overflow:hidden;
 
-/* ===== Modal ===== */
-.modal {
-  display:none;
-  position:fixed;
-  z-index:999;
-  left:0; top:0; width:100%; height:100%;
-  background:rgba(0,0,0,0.75);
-  justify-content:center; align-items:center;
-}
-.modal-content {
-  background: rgba(0,0,0,0.85);
-  padding:20px;
-  border-radius:20px;
-  max-width:600px;
-  width:90%;
-  text-align:left;
-  box-shadow:0 5px 25px rgba(0,0,0,0.6);
-  position:relative;
-}
-.modal-content h2 { margin-bottom:15px; }
-.modal-content p { margin-bottom:10px; }
-.close-btn {
-  position:absolute;
-  top:15px; right:15px;
-  font-size:24px;
-  font-weight:bold;
-  cursor:pointer;
-  color:#fff;
+    background:
+        linear-gradient(
+            -45deg,
+            #090018,
+            #211052,
+            #4a00e0,
+            #ff416c,
+            #ff4b2b
+        );
+
+    background-size:500% 500%;
+    animation:bgMove 14s ease infinite;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
-/* ===== Адаптив ===== */
-@media (max-width:768px){
-  .carousel { width:300px; height:180px;}
-  .carousel-track img { width:300px; height:180px;}
-  .feature-btn { width:45%; }
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* =========================================
+   ЖҰЛДЫЗДАР
+========================================= */
+
+.stars{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    opacity:.5;
+    animation:starMove linear infinite;
+}
+
+@keyframes starMove{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+/* =========================================
+   START SCREEN
+========================================= */
+
+#start-screen{
+    position:fixed;
+    inset:0;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #302b63,
+            #050008 70%
+        );
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    z-index:9999;
+
+    text-align:center;
+    padding:25px;
+}
+
+.start-logo{
+    font-size:clamp(3rem,12vw,6rem);
+    font-weight:800;
+
+    margin-bottom:15px;
+
+    text-shadow:
+        0 0 20px rgba(255,255,255,.5),
+        0 0 50px rgba(255,65,108,.7);
+}
+
+.start-logo span{
+    color:#ffeb3b;
+}
+
+.start-description{
+    color:#bbb;
+    max-width:500px;
+    line-height:1.6;
+
+    margin-bottom:35px;
+
+    font-size:clamp(.9rem,3vw,1.1rem);
+}
+
+.play-btn{
+    border:none;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff416c,
+            #ff4b2b
+        );
+
+    color:white;
+
+    padding:18px 35px;
+
+    border-radius:50px;
+
+    font-size:clamp(1rem,4vw,1.4rem);
+
+    font-weight:800;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 10px 40px rgba(255,65,108,.5);
+
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{
+        transform:scale(1);
+        box-shadow:0 0 0 0 rgba(255,65,108,.7);
+    }
+
+    70%{
+        transform:scale(1.04);
+        box-shadow:0 0 0 25px rgba(255,65,108,0);
+    }
+
+    100%{
+        transform:scale(1);
+        box-shadow:0 0 0 0 rgba(255,65,108,0);
+    }
+}
+
+/* =========================================
+   TEXT
+========================================= */
+
+#text-container{
+    position:fixed;
+
+    width:min(92%,900px);
+
+    height:100vh;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    z-index:50;
+
+    pointer-events:none;
+}
+
+.subtitle{
+    font-size:clamp(
+        1.35rem,
+        5vw,
+        3rem
+    );
+
+    font-weight:600;
+
+    line-height:1.45;
+
+    opacity:0;
+
+    transform:
+        translateY(40px)
+        scale(.94);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+
+    text-shadow:
+        0 5px 25px rgba(0,0,0,.7);
+}
+
+.subtitle.active{
+    opacity:1;
+
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+.subtitle.exit{
+    opacity:0;
+
+    transform:
+        translateY(-40px)
+        scale(1.04);
+}
+
+.yellow{
+    color:#ffeb3b;
+}
+
+.pink{
+    color:#ff416c;
+}
+
+.cyan{
+    color:#00ffcc;
+}
+
+/* =========================================
+   DEMO UI
+========================================= */
+
+#ui-container{
+    position:fixed;
+    inset:0;
+
+    z-index:10;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:25px;
+
+    padding:20px;
+
+    opacity:0;
+
+    transition:opacity 1.5s ease;
+
+    pointer-events:none;
+}
+
+#ui-container.show{
+    opacity:1;
+}
+
+/* =========================================
+   CARTOON CARD
+========================================= */
+
+.mock-card{
+    width:clamp(120px,25vw,210px);
+
+    background:white;
+    color:#111;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.6);
+
+    opacity:0;
+
+    transform:
+        translateY(100px)
+        rotate(-12deg)
+        scale(.8);
+
+    transition:
+        1.4s cubic-bezier(
+            .175,
+            .885,
+            .32,
+            1.275
+        );
+}
+
+.mock-card:nth-child(3){
+    transform:
+        translateY(100px)
+        rotate(12deg)
+        scale(.8);
+}
+
+#ui-container.show .mock-card{
+    opacity:1;
+
+    transform:
+        translateY(0)
+        rotate(-5deg)
+        scale(1);
+}
+
+#ui-container.show .mock-card:nth-child(3){
+    transform:
+        translateY(0)
+        rotate(5deg)
+        scale(1);
+}
+
+.mock-card img{
+    width:100%;
+
+    height:clamp(130px,20vw,190px);
+
+    object-fit:cover;
+
+    display:block;
+}
+
+.card-title{
+    padding:12px 8px;
+
+    text-align:center;
+
+    font-size:clamp(.8rem,2.5vw,1.1rem);
+
+    font-weight:800;
+}
+
+/* =========================================
+   CHAT
+========================================= */
+
+.mock-chat{
+    width:clamp(190px,35vw,280px);
+
+    height:clamp(260px,55vw,390px);
+
+    background:rgba(0,0,0,.72);
+
+    border:
+        1px solid
+        rgba(255,255,255,.25);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    opacity:0;
+
+    transform:
+        translateY(100px)
+        scale(.8)
+        rotate(5deg);
+
+    transition:
+        1.5s
+        cubic-bezier(
+            .175,
+            .885,
+            .32,
+            1.275
+        ) .3s;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.5);
+}
+
+#ui-container.show .mock-chat{
+    opacity:1;
+
+    transform:
+        translateY(0)
+        scale(1)
+        rotate(2deg);
+}
+
+.mock-chat-header{
+    background:#ff416c;
+
+    padding:12px;
+
+    font-weight:800;
+
+    font-size:clamp(.75rem,2.5vw,1rem);
+}
+
+.mock-chat-body{
+    padding:12px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:10px;
+}
+
+.mock-msg{
+    background:
+        rgba(255,255,255,.12);
+
+    padding:9px;
+
+    border-radius:10px;
+
+    font-size:clamp(.65rem,2.2vw,.85rem);
+
+    text-align:left;
+}
+
+.mock-msg:nth-child(even){
+    align-self:flex-end;
+
+    background:#4a00e0;
+}
+
+/* =========================================
+   EXTRA FEATURES
+========================================= */
+
+.feature-panel{
+    position:fixed;
+
+    bottom:8%;
+
+    left:50%;
+
+    transform:
+        translateX(-50%)
+        translateY(40px);
+
+    display:flex;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    opacity:0;
+
+    transition:1s ease;
+
+    z-index:30;
+
+    width:90%;
+}
+
+.feature-panel.show{
+    opacity:1;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+}
+
+.feature{
+    padding:10px 14px;
+
+    border-radius:30px;
+
+    background:
+        rgba(255,255,255,.12);
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    backdrop-filter:blur(10px);
+
+    font-size:clamp(.65rem,2.5vw,.9rem);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.2);
+}
+
+/* =========================================
+   FINAL SCREEN
+========================================= */
+
+#final-screen{
+    position:fixed;
+
+    inset:0;
+
+    z-index:100;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:25px;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:
+        opacity 1.5s ease;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(74,0,224,.65),
+            rgba(0,0,0,.92)
+        );
+
+    overflow-y:auto;
+}
+
+#final-screen.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.final-logo{
+    font-size:clamp(
+        3rem,
+        14vw,
+        6rem
+    );
+
+    font-weight:800;
+
+    margin-bottom:25px;
+
+    text-shadow:
+        0 0 30px rgba(255,255,255,.7),
+        0 0 70px rgba(255,65,108,.6);
+
+    animation:
+        finalGlow 3s infinite alternate;
+}
+
+@keyframes finalGlow{
+    from{
+        transform:scale(1);
+    }
+
+    to{
+        transform:scale(1.04);
+    }
+}
+
+.final-text{
+    max-width:700px;
+
+    font-size:clamp(
+        1rem,
+        4vw,
+        1.5rem
+    );
+
+    line-height:1.7;
+
+    color:#eee;
+}
+
+.register-box{
+    margin-top:30px;
+
+    padding:22px;
+
+    width:min(90%,600px);
+
+    background:
+        rgba(255,255,255,.08);
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    border-radius:20px;
+
+    backdrop-filter:blur(15px);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.4);
+}
+
+.register-box h3{
+    color:#ffeb3b;
+
+    margin-bottom:12px;
+
+    font-size:clamp(
+        1.1rem,
+        4vw,
+        1.5rem
+    );
+}
+
+.tiktok-btn{
+    display:inline-block;
+
+    margin-top:18px;
+
+    padding:13px 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff416c,
+            #4a00e0
+        );
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:30px;
+
+    font-weight:800;
+
+    transition:.3s;
+}
+
+.tiktok-btn:hover{
+    transform:scale(1.05);
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width:650px){
+
+    #ui-container{
+        gap:8px;
+        padding:10px;
+    }
+
+    .mock-card{
+        width:30vw;
+    }
+
+    .mock-card img{
+        height:28vw;
+    }
+
+    .mock-chat{
+        width:34vw;
+        height:48vw;
+    }
+
+    .feature-panel{
+        bottom:4%;
+    }
+}
+
+@media(max-width:420px){
+
+    .mock-card{
+        width:28vw;
+    }
+
+    .mock-chat{
+        width:36vw;
+    }
+
+    .mock-chat-body{
+        padding:7px;
+    }
+
+    .final-text{
+        font-size:.95rem;
+    }
+
+    .register-box{
+        padding:18px;
+    }
 }
 </style>
 </head>
 
 <body>
-<div class="main">
 
-  <h1>🚀 Қош келдіңіз!</h1>
-  <p>Астына түсіп сайт мүмкіндіктерімен танысыңыз.</p>
-<br>
-  <!-- Логотип -->
-  <div class="logo-container">
-    <div class="logo-circle">
-      <span class="logo-text">O</span>
-    </div>
-    <h2 class="logo-title">OrderPro</h2>
-  </div>
+<!-- =========================================
+     ЖҰЛДЫЗДАР
+========================================= -->
 
-  <!-- ===== Карусель ===== -->
-  <div class="carousel">
-    <div class="carousel-track">
-      <img src="img1.jpeg" alt="Сурет 1">
-      <img src="img2.jpeg" alt="Сурет 2">
-      <img src="img3.jpeg" alt="Сурет 3">
-    </div>
-  </div>
+<div class="stars" id="stars"></div>
 
-  <!-- ===== Қосымша мүмкіндіктер ===== -->
-  <div class="extra-features">
-    <div class="feature-btn" onclick="openModal('modalAd')">
-      <span>📢</span>
-      <h3>Жарнама беру</h3>
-      <p>Бізбен байланысыңыз</p>
-    </div>
-    <div class="feature-btn" onclick="openModal('modalInfo')">
-      <span>💎</span>
-      <h3>Сайт туралы</h3>
-      <p>Толық ақпарат</p>
-    </div>
-    <div class="feature-btn" onclick="openModal('modalNew')">
-      <span>✨</span>
-      <h3>Жаңа мүмкіндіктер</h3>
-      <p>Жуырда қосылады</p>
-    </div>
-  </div>
 
-  <!-- ===== Card + iframe ===== -->
-  <div class="card">
-    <h2>Негізгі тапсырыс формасы</h2>
-    <p>Барлық құқықтар қорғалған. Ақпарат жеке пайдалану үшін.</p>
-    <iframe 
-      src="https://docs.google.com/forms/d/e/1FAIpQLSeKriwWtggPOWL1hY2JZAwWKGxBW9r9ZnLf-dK6VdxTLFSiMA/viewform?usp=publish-editor" 
-      frameborder="0" allowfullscreen>
-    </iframe>
-  </div>
+<!-- =========================================
+     START SCREEN
+========================================= -->
+
+<div id="start-screen">
+
+    <div class="start-logo">
+        <span>MULT</span> архив
+    </div>
+
+    <div class="start-description">
+        Балалық шақтың сүйікті мультфильмдері,
+        қызықты оқиғалары және ерекше атмосферасы
+        бір жерде.
+    </div>
+
+    <button class="play-btn" onclick="startTrailer()">
+        🎬 Трейлерді бастау
+    </button>
+
+    <p style="
+        margin-top:20px;
+        color:#888;
+        font-size:.8rem;
+    ">
+        🔊 Дыбысты қосыңыз
+    </p>
 
 </div>
 
-<footer>
-© 2026 Барлық құқықтар қорғалған
-</footer>
 
-<!-- ===== Modals ===== -->
-<div id="modalAd" class="modal">
-  <div class="modal-content">
-    <span class="close-btn" onclick="closeModal('modalAd')">&times;</span>
-    <h2>📢 Жарнама беру</h2>
-    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf7ri_QVDwuVXCE6_nKO6wyAFgovye1vbMvy4wmgVf6T7r2VQ/viewform?usp=publish-editor" 
-            frameborder="0" style="width:100%; height:400px;"></iframe>
-  </div>
+<!-- =========================================
+     TEXT
+========================================= -->
+
+<div id="text-container">
+
+    <div
+        id="text-display"
+        class="subtitle">
+    </div>
+
 </div>
 
-<div id="modalInfo" class="modal">
-  <div class="modal-content">
-    <span class="close-btn" onclick="closeModal('modalInfo')">&times;</span>
-    <h2>💎 Сайт туралы толық ақпарат</h2>
-    <p>(Сайт негізін қалаушы)Аты-жөні: Сайполла Асхат</p>
-    <p>Жасы: 17</p>
-    <p>Жаңа мүмкіндіктер жақын арада қосылады.</p>
-    <p>Пайдаланушылар саны 1000-ға жеткенде жаңа жаңартулар болады.</p>
-    <p>Соңғы жаңарту: 28 қаңтар 2026,17:17 Атырау</p>
-    <p>Жаңарту туралы ақпарат алу үшін Instagram: <a href="https://www.instagram.com/askhat_sa008" target="_blank">Мында басыңыз</a></p>
-    <p>Алғысым шексіз, қолдағандарыңызға рахмет!</p>
-  </div>
+
+<!-- =========================================
+     DEMO UI
+========================================= -->
+
+<div id="ui-container">
+
+    <!-- ЗАК ДАУЫЛ -->
+
+    <div class="mock-card">
+
+        <img
+            src="https://tse4.mm.bing.net/th/id/OIP.GjfNBawCJTa_vFpAsXhjGgHaKk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+            alt="Зак дауыл">
+
+        <div class="card-title">
+            🌪️ Зак дауыл
+        </div>
+
+    </div>
+
+
+    <!-- CHAT -->
+
+    <div class="mock-chat">
+
+        <div class="mock-chat-header">
+            🔴 Тікелей эфир • Чат
+        </div>
+
+        <div class="mock-chat-body">
+
+            <div
+                class="mock-msg"
+                style="
+                    width:100%;
+                    background:transparent;
+                    color:#ffeb3b;
+                    text-align:center;
+                "
+            >
+                🎵 LIVE эфир
+            </div>
+
+            <div class="mock-msg">
+                Сәлем! 👋
+            </div>
+
+            <div class="mock-msg">
+                Кім мульт көруге келді? 😄
+            </div>
+
+            <div
+                class="mock-msg"
+                style="color:#ffd700;"
+            >
+                MULT архив күшті екен! 👑
+            </div>
+
+            <div class="mock-msg">
+                Балалық шаққа саяхат! 🚀
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ТОБОТ -->
+
+    <div class="mock-card">
+
+        <img
+            src="https://tse2.mm.bing.net/th/id/OIP.-_9HwtSRlI2kcNLEN-hwvgHaKk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+            alt="Тобот">
+
+        <div class="card-title">
+            🤖 Тобот
+        </div>
+
+    </div>
+
 </div>
 
-<div id="modalNew" class="modal">
-  <div class="modal-content" style="text-align:center;">
-    <span class="close-btn" onclick="closeModal('modalNew')">&times;</span>
-    <h2>🔑 Жаңа мүмкіндік</h2>
-    <img src="key.png" alt="Жаңа мүмкіндік" style="width:150px; margin:15px 0;">
-    <p>Жуырда жарыққа шығады. Жаңартуларды күтіңіз!</p>
-  </div>
+
+<!-- =========================================
+     FEATURES
+========================================= -->
+
+<div
+    id="feature-panel"
+    class="feature-panel">
+
+    <div class="feature">
+        🎬 Мультфильмдер
+    </div>
+
+    <div class="feature">
+        🔴 Тікелей эфир
+    </div>
+
+    <div class="feature">
+        💬 Онлайн чат
+    </div>
+
+    <div class="feature">
+        👤 Жеке профиль
+    </div>
+
+    <div class="feature">
+        ⭐ Демо нұсқа
+    </div>
+
 </div>
+
+
+<!-- =========================================
+     FINAL SCREEN
+========================================= -->
+
+<div id="final-screen">
+
+    <div class="final-logo">
+        <span class="yellow">MULT</span>
+        архив
+    </div>
+
+    <div class="final-text">
+
+        <b>Балалық шаққа қайта оралғыңыз келе ме?</b>
+
+        <br><br>
+
+        Сіздерді сүйікті мультфильмдер,
+        қызықты оқиғалар және ерекше атмосфера
+        күтеді.
+
+    </div>
+
+    <div class="register-box">
+
+        <h3>
+            🎟️ Демо нұсқаға тіркеліп алыңыз!
+        </h3>
+
+        <p style="
+            color:#ddd;
+            line-height:1.6;
+        ">
+
+            Тіркелу үшін TikTok-та
+            бізге өзіңіздің
+            <b>лақап атыңызды</b>
+            жазсаңыз жеткілікті.
+
+            <br><br>
+
+            Дайын болғаннан кейін
+            сізге <b>логин мен құпиясөз</b>
+            беріледі.
+
+        </p>
+
+        <!-- TikTok аккаунтыңды осы жерге қой -->
+        <a
+            href="https://www.tiktok.com/@cartoon.kazakhstanoff?_r=1&_t=ZS-98vno0xXH8i"
+            target="_blank"
+            class="tiktok-btn"
+        >
+            🎵 TikTok-та бізге жазу
+        </a>
+
+    </div>
+
+    <p style="
+        margin-top:25px;
+        color:#888;
+        font-size:.8rem;
+    ">
+        Рахмет! ❤️
+    </p>
+
+</div>
+
 
 <script>
-// ===== Карусель автоматты =====
-const track = document.querySelector('.carousel-track');
-const images = document.querySelectorAll('.carousel-track img');
-let index = 0;
-function moveCarousel() {
-  index++;
-  if(index >= images.length) index = 0;
-  const offset = -index * images[0].clientWidth;
-  track.style.transform = `translateX(${offset}px)`;
-}
-setInterval(moveCarousel, 3000);
 
-// ===== Modal функциялары =====
-function openModal(id){
-  document.getElementById(id).style.display = "flex";
+/* =========================================
+   ЖҰЛДЫЗДАР
+========================================= */
+
+const stars =
+document.getElementById("stars");
+
+for(let i=0;i<60;i++){
+
+    const star =
+    document.createElement("div");
+
+    star.className="star";
+
+    star.style.left =
+        Math.random()*100+"%";
+
+    star.style.top =
+        Math.random()*100+"%";
+
+    star.style.animationDuration =
+        (5+Math.random()*10)+"s";
+
+    star.style.animationDelay =
+        Math.random()*8+"s";
+
+    stars.appendChild(star);
 }
-function closeModal(id){
-  document.getElementById(id).style.display = "none";
+
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const textDisplay =
+document.getElementById("text-display");
+
+const uiContainer =
+document.getElementById("ui-container");
+
+const featurePanel =
+document.getElementById("feature-panel");
+
+const finalScreen =
+document.getElementById("final-screen");
+
+
+/* =========================================
+   БРАУЗЕРДЕГІ ФОНДЫҚ ӘУЕН
+   ЕШҚАНДАЙ MP3 КЕРЕК ЕМЕС
+========================================= */
+
+let audioCtx = null;
+let masterGain = null;
+let musicInterval = null;
+
+function startRandomMusic(){
+
+    try{
+
+        const AudioContext =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        if(!AudioContext){
+            console.log("AudioContext қолдау көрсетілмейді.");
+            return;
+        }
+
+        audioCtx = new AudioContext();
+
+        masterGain =
+            audioCtx.createGain();
+
+        masterGain.gain.value = 0.055;
+
+        masterGain.connect(
+            audioCtx.destination
+        );
+
+
+        /*
+            Жайлы, кино-трейлерге ұқсас
+            кездейсоқ әуен
+        */
+
+        const scales = [
+
+            [
+                261.63,
+                293.66,
+                329.63,
+                392.00,
+                440.00,
+                523.25
+            ],
+
+            [
+                220.00,
+                261.63,
+                293.66,
+                329.63,
+                392.00,
+                440.00
+            ],
+
+            [
+                196.00,
+                246.94,
+                293.66,
+                329.63,
+                392.00,
+                493.88
+            ]
+
+        ];
+
+        const scale =
+            scales[
+                Math.floor(
+                    Math.random()*scales.length
+                )
+            ];
+
+
+        let noteIndex =
+            Math.floor(
+                Math.random()*scale.length
+            );
+
+
+        function playNote(){
+
+            if(!audioCtx ||
+               audioCtx.state === "closed"){
+                return;
+            }
+
+
+            const oscillator =
+                audioCtx.createOscillator();
+
+            const gain =
+                audioCtx.createGain();
+
+
+            oscillator.type =
+                Math.random() > .5
+                ? "sine"
+                : "triangle";
+
+
+            /*
+                Нотаны кездейсоқ таңдау
+            */
+
+            const randomOffset =
+                Math.floor(
+                    Math.random()*3
+                ) - 1;
+
+            noteIndex =
+                (noteIndex + randomOffset + scale.length)
+                % scale.length;
+
+
+            oscillator.frequency.value =
+                scale[noteIndex];
+
+
+            const now =
+                audioCtx.currentTime;
+
+
+            gain.gain.setValueAtTime(
+                0.001,
+                now
+            );
+
+            gain.gain.linearRampToValueAtTime(
+                0.18,
+                now + 0.08
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                now + 1.8
+            );
+
+
+            oscillator.connect(gain);
+
+            gain.connect(masterGain);
+
+
+            oscillator.start(now);
+
+            oscillator.stop(
+                now + 1.9
+            );
+
+        }
+
+
+        /*
+            Бірнеше нота бірден
+            жағымды фон береді
+        */
+
+        playNote();
+
+        setTimeout(
+            playNote,
+            350
+        );
+
+        musicInterval =
+            setInterval(
+                playNote,
+                850
+            );
+
+
+    }catch(error){
+
+        console.log(
+            "Музыка іске қосылмады:",
+            error
+        );
+
+    }
+
 }
+
+
+/* =========================================
+   ТРЕЙЛЕР СЦЕНАРИЙІ
+========================================= */
+
+const script = [
+
+    {
+        time:1000,
+        duration:3000,
+        text:
+        "Балалық шақ..."
+    },
+
+    {
+        time:5000,
+        duration:5500,
+        text:
+        "Сүйікті мультфильмдерімізді асыға күткен,<br>"+
+        "әр жаңа оқиғаға қуанып,<br>"+
+        "қиял әлеміне саяхаттаған ерекше кезең."
+    },
+
+    {
+        time:11500,
+        duration:4000,
+        text:
+        "Ал енді сол сезімді<br>"+
+        "<span class='yellow'>қайта сезінуге дайынсыз ба?</span>"
+    },
+
+    {
+        time:16500,
+        duration:5000,
+        text:
+        "<span class='yellow'>MULT архив</span><br>"+
+        "балалық шақтың ең қызықты сәттерін<br>"+
+        "бір жерге жинайтын ерекше әлем."
+    },
+
+    {
+        time:22500,
+        duration:6500,
+        text:
+        "Демо нұсқада сіздерді<br>"+
+        "<span class='yellow'>әр мультфильмнің бір бөлімі</span>,<br>"+
+        "<span class='pink'>тікелей эфир</span> және<br>"+
+        "<span class='cyan'>қызықты чат</span> күтеді."
+    },
+
+    {
+        time:29500,
+        duration:4000,
+        text:
+        "Ал бұл әлі<br>"+
+        "<span class='yellow'>басы ғана...</span>"
+    },
+
+    {
+        time:34500,
+        duration:4500,
+        text:
+        "Мультфильмдер әлемі.<br>"+
+        "Тікелей эфир.<br>"+
+        "Онлайн чат.<br>"+
+        "Жеке профиль."
+    },
+
+    {
+        time:40000,
+        duration:4000,
+        text:
+        "Бұл — жай ғана сайт емес."
+    },
+
+    {
+        time:44500,
+        duration:4500,
+        text:
+        "Бұл — <span class='yellow'>балалық шаққа</span><br>"+
+        "жасалған шағын саяхат."
+    },
+
+    {
+        time:49500,
+        duration:4500,
+        text:
+        "Өткенге бір сәтке оралып...<br>"+
+        "<span class='yellow'>сүйікті мультфильмдеріңізді қайта көріңіз.</span>"
+    }
+
+];
+
+
+/* =========================================
+   START TRAILER
+========================================= */
+
+let trailerStarted = false;
+
+function startTrailer(){
+
+    if(trailerStarted){
+        return;
+    }
+
+    trailerStarted = true;
+
+
+    /* START SCREEN ЖОЙЫЛАДЫ */
+
+    document
+        .getElementById("start-screen")
+        .style.display="none";
+
+
+    /*
+        Браузер пайдаланушының
+        батырманы басқан сәтінде
+        аудиоға рұқсат береді.
+    */
+
+    startRandomMusic();
+
+
+    /* =====================================
+       СЦЕНАРИЙ
+    ===================================== */
+
+    script.forEach(scene=>{
+
+        setTimeout(()=>{
+
+            showText(scene.text);
+
+
+            setTimeout(()=>{
+
+                textDisplay
+                    .classList
+                    .remove("active");
+
+                textDisplay
+                    .classList
+                    .add("exit");
+
+            },scene.duration-600);
+
+
+        },scene.time);
+
+    });
+
+
+    /* =====================================
+       DEMO UI
+    ===================================== */
+
+    setTimeout(()=>{
+
+        uiContainer
+            .classList
+            .add("show");
+
+    },22500);
+
+
+    /* =====================================
+       FEATURES
+    ===================================== */
+
+    setTimeout(()=>{
+
+        featurePanel
+            .classList
+            .add("show");
+
+    },30000);
+
+
+    /* =====================================
+       UI ӨШІРУ
+    ===================================== */
+
+    setTimeout(()=>{
+
+        uiContainer
+            .classList
+            .remove("show");
+
+        featurePanel
+            .classList
+            .remove("show");
+
+    },48000);
+
+
+    /* =====================================
+       FINAL SCREEN
+    ===================================== */
+
+    setTimeout(()=>{
+
+        finalScreen
+            .classList
+            .add("show");
+
+    },55000);
+
+}
+
+
+/* =========================================
+   TEXT SHOW
+========================================= */
+
+function showText(text){
+
+    textDisplay
+        .classList
+        .remove(
+            "active",
+            "exit"
+        );
+
+    textDisplay.innerHTML =
+        text;
+
+    setTimeout(()=>{
+
+        textDisplay
+            .classList
+            .add("active");
+
+    },50);
+
+}
+
 </script>
+
 </body>
 </html>
