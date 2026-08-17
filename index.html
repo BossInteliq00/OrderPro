@@ -2,1421 +2,3140 @@
 <html lang="kk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0,
-      maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-<title>MULT архив — Демо трейлер</title>
-
+<title>MULT архив</title>
+<link rel="icon" type="image/png" href="images/icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-html,body{
-    width:100%;
-    height:100%;
+body {
+    font-family: 'Rubik', sans-serif;
+    color: white;
+    overflow-x: hidden;
+    background: linear-gradient(-45deg,#4a00e0,#8e2de2,#ff416c,#ff4b2b);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
 }
 
-body{
-    font-family:'Rubik',sans-serif;
-    color:white;
-    overflow:hidden;
-
-    background:
-        linear-gradient(
-            -45deg,
-            #090018,
-            #211052,
-            #4a00e0,
-            #ff416c,
-            #ff4b2b
-        );
-
-    background-size:500% 500%;
-    animation:bgMove 14s ease infinite;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-@keyframes bgMove{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
-}
-
-/* =========================================
-   ЖҰЛДЫЗДАР
-========================================= */
-
-.stars{
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    overflow:hidden;
-}
-
-.star{
-    position:absolute;
-    width:3px;
-    height:3px;
-    background:white;
-    border-radius:50%;
-    opacity:.5;
-    animation:starMove linear infinite;
-}
-
-@keyframes starMove{
-    from{
-        transform:translateY(0);
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
     }
-    to{
-        transform:translateY(-120vh);
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
     }
 }
 
-/* =========================================
-   START SCREEN
-========================================= */
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    outline: none;
+}
 
-#start-screen{
-    position:fixed;
-    inset:0;
+/* =====================================================
+   ҚОШ КЕЛДІҢІЗ / LOADING
+   ЖЫЛДАМДАТЫЛДЫ
+===================================================== */
+
+#welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
 
     background:
         radial-gradient(
             circle at center,
-            #302b63,
-            #050008 70%
+            #8e2de2 0%,
+            #30006b 45%,
+            #080010 100%
         );
 
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
 
-    z-index:9999;
+    overflow: hidden;
 
-    text-align:center;
-    padding:25px;
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity .25s ease,
+        visibility .25s ease;
 }
 
-.start-logo{
-    font-size:clamp(3rem,12vw,6rem);
-    font-weight:800;
+#welcome-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
 
-    margin-bottom:15px;
+.welcome-content {
+    text-align: center;
+    animation: welcomeAppear .45s ease forwards;
+}
+
+.welcome-logo {
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 800;
+    letter-spacing: 5px;
 
     text-shadow:
-        0 0 20px rgba(255,255,255,.5),
-        0 0 50px rgba(255,65,108,.7);
+        0 0 10px white,
+        0 0 30px #ff416c,
+        0 0 60px #8e2de2;
+
+    animation: logoFloat .8s ease-in-out infinite alternate;
 }
 
-.start-logo span{
-    color:#ffeb3b;
+.welcome-subtitle {
+    margin-top: 15px;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: #ddd;
 }
 
-.start-description{
-    color:#bbb;
-    max-width:500px;
-    line-height:1.6;
-
-    margin-bottom:35px;
-
-    font-size:clamp(.9rem,3vw,1.1rem);
+.welcome-dots {
+    margin-top: 30px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
 }
 
-.play-btn{
-    border:none;
-
-    background:
-        linear-gradient(
-            135deg,
-            #ff416c,
-            #ff4b2b
-        );
-
-    color:white;
-
-    padding:18px 35px;
-
-    border-radius:50px;
-
-    font-size:clamp(1rem,4vw,1.4rem);
-
-    font-weight:800;
-
-    cursor:pointer;
-
-    box-shadow:
-        0 10px 40px rgba(255,65,108,.5);
-
-    animation:pulse 2s infinite;
+.welcome-dots span {
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    animation: dotLoading .7s infinite;
 }
 
-@keyframes pulse{
-    0%{
-        transform:scale(1);
-        box-shadow:0 0 0 0 rgba(255,65,108,.7);
+.welcome-dots span:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.welcome-dots span:nth-child(3) {
+    animation-delay: .24s;
+}
+
+@keyframes welcomeAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(.85);
     }
 
-    70%{
-        transform:scale(1.04);
-        box-shadow:0 0 0 25px rgba(255,65,108,0);
+    to {
+        opacity: 1;
+        transform: scale(1);
     }
 
-    100%{
-        transform:scale(1);
-        box-shadow:0 0 0 0 rgba(255,65,108,0);
-    }
 }
 
-/* =========================================
-   TEXT
-========================================= */
+@keyframes logoFloat {
 
-#text-container{
-    position:fixed;
-
-    width:min(92%,900px);
-
-    height:100vh;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    text-align:center;
-
-    z-index:50;
-
-    pointer-events:none;
-}
-
-.subtitle{
-    font-size:clamp(
-        1.35rem,
-        5vw,
-        3rem
-    );
-
-    font-weight:600;
-
-    line-height:1.45;
-
-    opacity:0;
-
-    transform:
-        translateY(40px)
-        scale(.94);
-
-    transition:
-        opacity 1.2s ease,
-        transform 1.2s ease;
-
-    text-shadow:
-        0 5px 25px rgba(0,0,0,.7);
-}
-
-.subtitle.active{
-    opacity:1;
-
-    transform:
-        translateY(0)
-        scale(1);
-}
-
-.subtitle.exit{
-    opacity:0;
-
-    transform:
-        translateY(-40px)
-        scale(1.04);
-}
-
-.yellow{
-    color:#ffeb3b;
-}
-
-.pink{
-    color:#ff416c;
-}
-
-.cyan{
-    color:#00ffcc;
-}
-
-/* =========================================
-   DEMO UI
-========================================= */
-
-#ui-container{
-    position:fixed;
-    inset:0;
-
-    z-index:10;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    gap:25px;
-
-    padding:20px;
-
-    opacity:0;
-
-    transition:opacity 1.5s ease;
-
-    pointer-events:none;
-}
-
-#ui-container.show{
-    opacity:1;
-}
-
-/* =========================================
-   CARTOON CARD
-========================================= */
-
-.mock-card{
-    width:clamp(120px,25vw,210px);
-
-    background:white;
-    color:#111;
-
-    border-radius:20px;
-
-    overflow:hidden;
-
-    box-shadow:
-        0 20px 50px rgba(0,0,0,.6);
-
-    opacity:0;
-
-    transform:
-        translateY(100px)
-        rotate(-12deg)
-        scale(.8);
-
-    transition:
-        1.4s cubic-bezier(
-            .175,
-            .885,
-            .32,
-            1.275
-        );
-}
-
-.mock-card:nth-child(3){
-    transform:
-        translateY(100px)
-        rotate(12deg)
-        scale(.8);
-}
-
-#ui-container.show .mock-card{
-    opacity:1;
-
-    transform:
-        translateY(0)
-        rotate(-5deg)
-        scale(1);
-}
-
-#ui-container.show .mock-card:nth-child(3){
-    transform:
-        translateY(0)
-        rotate(5deg)
-        scale(1);
-}
-
-.mock-card img{
-    width:100%;
-
-    height:clamp(130px,20vw,190px);
-
-    object-fit:cover;
-
-    display:block;
-}
-
-.card-title{
-    padding:12px 8px;
-
-    text-align:center;
-
-    font-size:clamp(.8rem,2.5vw,1.1rem);
-
-    font-weight:800;
-}
-
-/* =========================================
-   CHAT
-========================================= */
-
-.mock-chat{
-    width:clamp(190px,35vw,280px);
-
-    height:clamp(260px,55vw,390px);
-
-    background:rgba(0,0,0,.72);
-
-    border:
-        1px solid
-        rgba(255,255,255,.25);
-
-    border-radius:20px;
-
-    overflow:hidden;
-
-    opacity:0;
-
-    transform:
-        translateY(100px)
-        scale(.8)
-        rotate(5deg);
-
-    transition:
-        1.5s
-        cubic-bezier(
-            .175,
-            .885,
-            .32,
-            1.275
-        ) .3s;
-
-    box-shadow:
-        0 20px 50px rgba(0,0,0,.5);
-}
-
-#ui-container.show .mock-chat{
-    opacity:1;
-
-    transform:
-        translateY(0)
-        scale(1)
-        rotate(2deg);
-}
-
-.mock-chat-header{
-    background:#ff416c;
-
-    padding:12px;
-
-    font-weight:800;
-
-    font-size:clamp(.75rem,2.5vw,1rem);
-}
-
-.mock-chat-body{
-    padding:12px;
-
-    display:flex;
-    flex-direction:column;
-
-    gap:10px;
-}
-
-.mock-msg{
-    background:
-        rgba(255,255,255,.12);
-
-    padding:9px;
-
-    border-radius:10px;
-
-    font-size:clamp(.65rem,2.2vw,.85rem);
-
-    text-align:left;
-}
-
-.mock-msg:nth-child(even){
-    align-self:flex-end;
-
-    background:#4a00e0;
-}
-
-/* =========================================
-   EXTRA FEATURES
-========================================= */
-
-.feature-panel{
-    position:fixed;
-
-    bottom:8%;
-
-    left:50%;
-
-    transform:
-        translateX(-50%)
-        translateY(40px);
-
-    display:flex;
-
-    gap:10px;
-
-    flex-wrap:wrap;
-
-    justify-content:center;
-
-    opacity:0;
-
-    transition:1s ease;
-
-    z-index:30;
-
-    width:90%;
-}
-
-.feature-panel.show{
-    opacity:1;
-
-    transform:
-        translateX(-50%)
-        translateY(0);
-}
-
-.feature{
-    padding:10px 14px;
-
-    border-radius:30px;
-
-    background:
-        rgba(255,255,255,.12);
-
-    border:
-        1px solid
-        rgba(255,255,255,.2);
-
-    backdrop-filter:blur(10px);
-
-    font-size:clamp(.65rem,2.5vw,.9rem);
-
-    box-shadow:
-        0 10px 30px rgba(0,0,0,.2);
-}
-
-/* =========================================
-   FINAL SCREEN
-========================================= */
-
-#final-screen{
-    position:fixed;
-
-    inset:0;
-
-    z-index:100;
-
-    display:flex;
-
-    flex-direction:column;
-
-    align-items:center;
-
-    justify-content:center;
-
-    text-align:center;
-
-    padding:25px;
-
-    opacity:0;
-
-    visibility:hidden;
-
-    transition:
-        opacity 1.5s ease;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(74,0,224,.65),
-            rgba(0,0,0,.92)
-        );
-
-    overflow-y:auto;
-}
-
-#final-screen.show{
-    opacity:1;
-    visibility:visible;
-}
-
-.final-logo{
-    font-size:clamp(
-        3rem,
-        14vw,
-        6rem
-    );
-
-    font-weight:800;
-
-    margin-bottom:25px;
-
-    text-shadow:
-        0 0 30px rgba(255,255,255,.7),
-        0 0 70px rgba(255,65,108,.6);
-
-    animation:
-        finalGlow 3s infinite alternate;
-}
-
-@keyframes finalGlow{
-    from{
-        transform:scale(1);
+    from {
+        transform: translateY(0);
     }
 
-    to{
-        transform:scale(1.04);
+    to {
+        transform: translateY(-6px);
     }
+
 }
 
-.final-text{
-    max-width:700px;
+@keyframes dotLoading {
 
-    font-size:clamp(
-        1rem,
-        4vw,
-        1.5rem
-    );
+    0%, 100% {
+        transform: translateY(0);
+        opacity: .4;
+    }
 
-    line-height:1.7;
+    50% {
+        transform: translateY(-7px);
+        opacity: 1;
+    }
 
-    color:#eee;
 }
 
-.register-box{
-    margin-top:30px;
+/* =====================================================
+   LOGIN MODAL
+===================================================== */
 
-    padding:22px;
-
-    width:min(90%,600px);
-
-    background:
-        rgba(255,255,255,.08);
-
-    border:
-        1px solid
-        rgba(255,255,255,.2);
-
-    border-radius:20px;
-
-    backdrop-filter:blur(15px);
-
-    box-shadow:
-        0 20px 60px rgba(0,0,0,.4);
+#login-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    z-index: 4000;
 }
 
-.register-box h3{
-    color:#ffeb3b;
-
-    margin-bottom:12px;
-
-    font-size:clamp(
-        1.1rem,
-        4vw,
-        1.5rem
-    );
+.login-box {
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+    animation: loginAppear .4s ease;
 }
 
-.tiktok-btn{
-    display:inline-block;
+@keyframes loginAppear {
 
-    margin-top:18px;
+    from {
+        transform: scale(.8);
+        opacity: 0;
+    }
 
-    padding:13px 25px;
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
 
-    background:
-        linear-gradient(
-            135deg,
-            #ff416c,
-            #4a00e0
-        );
-
-    color:white;
-
-    text-decoration:none;
-
-    border-radius:30px;
-
-    font-weight:800;
-
-    transition:.3s;
 }
 
-.tiktok-btn:hover{
-    transform:scale(1.05);
+.login-box h2 {
+    margin-bottom: 20px;
+    font-size: 2rem;
 }
 
-/* =========================================
+.login-box input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 15px;
+    background: #ff416c;
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    transition: .3s;
+}
+
+.login-box button:hover {
+    background: #ff4b2b;
+    transform: translateY(-2px);
+}
+
+.tiktok-link {
+    display: block;
+    margin-top: 20px;
+    color: #ffeb3b;
+    text-decoration: none;
+    font-size: .9rem;
+}
+
+.login-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 2rem;
+    background: none;
+    color: white;
+}
+
+/* =====================================================
+   APP
+===================================================== */
+
+#app {
+    display: block;
+    padding-bottom: 60px;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(0,0,0,.5);
+    backdrop-filter: blur(10px);
+    flex-wrap: wrap;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 500;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    animation: logoGlow 3s infinite alternate;
+    cursor: pointer;
+}
+
+@keyframes logoGlow {
+
+    from {
+        text-shadow: 0 0 10px rgba(255,255,255,.4);
+    }
+
+    to {
+        text-shadow: 0 0 25px rgba(255,255,255,1);
+    }
+
+}
+
+.header-btns {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    padding: 10px 15px;
+    background: #4a00e0;
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: .9rem;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+.btn-live {
+    background: #ff416c;
+    animation: pulse 2s infinite;
+}
+
+.btn-rules {
+    background: #ff9800;
+}
+
+.btn-login {
+    background: #00a86b;
+}
+
+@keyframes pulse {
+
+    0% {
+        box-shadow: 0 0 0 0 rgba(255,65,108,.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(255,65,108,0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255,65,108,0);
+    }
+
+}
+
+.profile-mini {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: rgba(255,255,255,.1);
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.profile-mini img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+/* =====================================================
+   HOME TITLE
+===================================================== */
+
+.home-title {
+    text-align: center;
+    padding: 35px 20px 10px;
+}
+
+.home-title h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    text-shadow: 0 5px 20px rgba(0,0,0,.3);
+}
+
+.home-title p {
+    margin-top: 10px;
+    color: rgba(255,255,255,.8);
+}
+
+/* =====================================================
+   MULT CARTS
+===================================================== */
+
+.mult-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.mult-card {
+    background: white;
+    color: black;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: .3s;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,.25);
+}
+
+.mult-card:hover {
+    transform: translateY(-7px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0,0,0,.5);
+}
+
+.mult-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.mult-card h3 {
+    padding: 10px 8px 5px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.watch-btn {
+    display: block;
+    width: calc(100% - 20px);
+    margin: 5px 10px 12px;
+    padding: 9px;
+    background: linear-gradient(135deg,#4a00e0,#8e2de2);
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: .85rem;
+}
+
+.slot-badge {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background: rgba(0,0,0,.75);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: .75rem;
+    z-index: 2;
+}
+
+.episode-count {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #ff416c;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-size: .7rem;
+    font-weight: bold;
+}
+
+/* =====================================================
+   MODALS
+===================================================== */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.9);
+    z-index: 3000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+    padding: 10px;
+}
+
+.modal-content {
+    background: #222;
+    padding: 20px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 850px;
+    position: relative;
+    text-align: center;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,.7);
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+    background: none;
+    border: none;
+    z-index: 5;
+}
+
+/* =====================================================
+   VIDEO
+===================================================== */
+
+.video-frame {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    border-radius: 10px;
+    margin-top: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+.video-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+#episode-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.episodes-title {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #ffeb3b;
+}
+
+.episodes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(75px,1fr));
+    gap: 8px;
+    margin-top: 15px;
+    padding-bottom: 10px;
+}
+
+.ep-btn {
+    padding: 9px 5px;
+    background: #333;
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.ep-btn:hover,
+.ep-btn.active {
+    background: #4a00e0;
+    transform: translateY(-2px);
+}
+
+.video-info {
+    margin-top: 12px;
+    color: #aaa;
+    font-size: .85rem;
+}
+
+/* =====================================================
+   LIVE
+===================================================== */
+
+#live-section {
+    display: none;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.live-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.player-box {
+    flex: 2;
+    min-width: 300px;
+    background: black;
+    aspect-ratio: 16/9;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.chat-box {
+    flex: 1;
+    min-width: 300px;
+    background: rgba(0,0,0,.6);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+.chat-header {
+    padding: 15px;
+    background: rgba(255,65,108,.3);
+    border-radius: 15px 15px 0 0;
+    text-align: center;
+    font-size: .9rem;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-input {
+    display: flex;
+    padding: 10px;
+    background: rgba(0,0,0,.5);
+    border-radius: 0 0 15px 15px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+.chat-input button {
+    padding: 10px 15px;
+    margin-left: 10px;
+    border-radius: 10px;
+    background: #4a00e0;
+    color: white;
+    font-weight: bold;
+}
+
+.msg-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.msg-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.msg-content {
+    background: rgba(255,255,255,.1);
+    padding: 8px 12px;
+    border-radius: 10px;
+    border-top-left-radius: 0;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.msg-name {
+    font-size: .8rem;
+    margin-bottom: 3px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.system-msg {
+    text-align: center;
+    font-size: .8rem;
+    color: #ffeb3b;
+    font-style: italic;
+    background: rgba(255,235,59,.1);
+    padding: 5px;
+    border-radius: 5px;
+    margin: 5px 0;
+}
+
+/* =====================================================
+   ROLES
+===================================================== */
+
+.role-dev {
+    color: #ffd700;
+    text-shadow: 0 0 5px rgba(255,215,0,.8);
+}
+
+.role-mod {
+    color: #00ffcc;
+}
+
+/* =====================================================
+   PROFILE
+===================================================== */
+
+.profile-info h3 {
+    margin-top: 15px;
+    font-size: 1.5rem;
+}
+
+.profile-info p {
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.upload-btn {
+    background: #4a00e0;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.mod-actions {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #444;
+    display: none;
+}
+
+.mod-btn {
+    padding: 8px 15px;
+    border-radius: 8px;
+    margin: 5px;
+    font-weight: bold;
+}
+
+.btn-mute {
+    background: #e53935;
+    color: white;
+}
+
+.btn-unmute {
+    background: #4caf50;
+    color: white;
+}
+
+/* =====================================================
+   RULES
+===================================================== */
+
+.rules-text {
+    text-align: left;
+    padding: 10px;
+    font-size: .95rem;
+    line-height: 1.6;
+}
+
+.rules-text h4 {
+    color: #ff416c;
+    margin-top: 10px;
+}
+
+/* =====================================================
+   OWNER MARQUEE
+===================================================== */
+
+.owner {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0,0,0,.8);
+    padding: 10px 0;
+    z-index: 100;
+    border-top: 1px solid rgba(255,255,255,.2);
+    overflow: hidden;
+}
+
+.owner p {
+    white-space: nowrap;
+    display: inline-block;
+    padding-left: 100%;
+    animation: scrollText 15s linear infinite;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #00ffcc;
+}
+
+@keyframes scrollText {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+
+}
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+.toast {
+    position: fixed;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: rgba(0,0,0,.9);
+    color: white;
+    padding: 15px 22px;
+    border-radius: 12px;
+    z-index: 6000;
+    opacity: 0;
+    transition: .4s;
+    text-align: center;
+    max-width: 90%;
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast.success {
+    border-color: #00ffcc;
+}
+
+.toast.error {
+    border-color: #ff416c;
+}
+
+/* =====================================================
    MOBILE
-========================================= */
+===================================================== */
 
-@media(max-width:650px){
+@media(max-width:600px) {
 
-    #ui-container{
-        gap:8px;
-        padding:10px;
+    header {
+        justify-content: center;
     }
 
-    .mock-card{
-        width:30vw;
+    .logo {
+        width: 100%;
+        text-align: center;
     }
 
-    .mock-card img{
-        height:28vw;
+    .header-btns {
+        width: 100%;
     }
 
-    .mock-chat{
-        width:34vw;
-        height:48vw;
+    .btn {
+        font-size: .78rem;
+        padding: 8px 10px;
     }
 
-    .feature-panel{
-        bottom:4%;
+    .mult-container {
+        grid-template-columns: repeat(2,1fr);
+        padding: 10px;
+        gap: 10px;
     }
+
+    .mult-card img {
+        height: 160px;
+    }
+
+    .login-box {
+        padding: 25px;
+    }
+
+    .episodes-container {
+        grid-template-columns: repeat(5,1fr);
+    }
+
+    .ep-btn {
+        font-size: .75rem;
+        padding: 8px 3px;
+    }
+
+    .chat-box {
+        min-width: 100%;
+    }
+
+    .player-box {
+        min-width: 100%;
+    }
+
 }
 
-@media(max-width:420px){
-
-    .mock-card{
-        width:28vw;
-    }
-
-    .mock-chat{
-        width:36vw;
-    }
-
-    .mock-chat-body{
-        padding:7px;
-    }
-
-    .final-text{
-        font-size:.95rem;
-    }
-
-    .register-box{
-        padding:18px;
-    }
-}
 </style>
 </head>
 
 <body>
 
-<!-- =========================================
-     ЖҰЛДЫЗДАР
-========================================= -->
+<!-- =====================================================
+     ҚОШ КЕЛДІҢІЗ ЭКРАНЫ
+===================================================== -->
 
-<div class="stars" id="stars"></div>
+<div id="welcome-screen">
 
+    <div class="welcome-content">
 
-<!-- =========================================
-     START SCREEN
-========================================= -->
+        <div class="welcome-logo">
+            MULT
+        </div>
 
-<div id="start-screen">
+        <div class="welcome-subtitle">
+            Мультфильмдер архивіне қош келдіңіз! 🍿
+        </div>
 
-    <div class="start-logo">
-        <span>MULT</span> архив
+        <div class="welcome-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
     </div>
 
-    <div class="start-description">
-        Балалық шақтың сүйікті мультфильмдері,
-        қызықты оқиғалары және ерекше атмосферасы
-        бір жерде.
-    </div>
+</div>
 
-    <button class="play-btn" onclick="startTrailer()">
-        🎬 Трейлерді бастау
+<!-- =====================================================
+     LOGIN SCREEN
+===================================================== -->
+
+<div id="login-screen">
+
+    <button
+        class="login-close"
+        onclick="closeLogin()"
+    >
+        ×
     </button>
 
-    <p style="
-        margin-top:20px;
-        color:#888;
-        font-size:.8rem;
-    ">
-        🔊 Дыбысты қосыңыз
-    </p>
+    <div class="login-box">
 
-</div>
+        <h2>🔐 Кіру жүйесі</h2>
 
-
-<!-- =========================================
-     TEXT
-========================================= -->
-
-<div id="text-container">
-
-    <div
-        id="text-display"
-        class="subtitle">
-    </div>
-
-</div>
-
-
-<!-- =========================================
-     DEMO UI
-========================================= -->
-
-<div id="ui-container">
-
-    <!-- ЗАК ДАУЫЛ -->
-
-    <div class="mock-card">
-
-        <img
-            src="https://tse4.mm.bing.net/th/id/OIP.GjfNBawCJTa_vFpAsXhjGgHaKk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
-            alt="Зак дауыл">
-
-        <div class="card-title">
-            🌪️ Зак дауыл
-        </div>
-
-    </div>
-
-
-    <!-- CHAT -->
-
-    <div class="mock-chat">
-
-        <div class="mock-chat-header">
-            🔴 Тікелей эфир • Чат
-        </div>
-
-        <div class="mock-chat-body">
-
-            <div
-                class="mock-msg"
-                style="
-                    width:100%;
-                    background:transparent;
-                    color:#ffeb3b;
-                    text-align:center;
-                "
-            >
-                🎵 LIVE эфир
-            </div>
-
-            <div class="mock-msg">
-                Сәлем! 👋
-            </div>
-
-            <div class="mock-msg">
-                Кім мульт көруге келді? 😄
-            </div>
-
-            <div
-                class="mock-msg"
-                style="color:#ffd700;"
-            >
-                MULT архив күшті екен! 👑
-            </div>
-
-            <div class="mock-msg">
-                Балалық шаққа саяхат! 🚀
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- ТОБОТ -->
-
-    <div class="mock-card">
-
-        <img
-            src="https://tse2.mm.bing.net/th/id/OIP.-_9HwtSRlI2kcNLEN-hwvgHaKk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
-            alt="Тобот">
-
-        <div class="card-title">
-            🤖 Тобот
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- =========================================
-     FEATURES
-========================================= -->
-
-<div
-    id="feature-panel"
-    class="feature-panel">
-
-    <div class="feature">
-        🎬 Мультфильмдер
-    </div>
-
-    <div class="feature">
-        🔴 Тікелей эфир
-    </div>
-
-    <div class="feature">
-        💬 Онлайн чат
-    </div>
-
-    <div class="feature">
-        👤 Жеке профиль
-    </div>
-
-    <div class="feature">
-        ⭐ Демо нұсқа
-    </div>
-
-</div>
-
-
-<!-- =========================================
-     FINAL SCREEN
-========================================= -->
-
-<div id="final-screen">
-
-    <div class="final-logo">
-        <span class="yellow">MULT</span>
-        архив
-    </div>
-
-    <div class="final-text">
-
-        <b>Балалық шаққа қайта оралғыңыз келе ме?</b>
-
-        <br><br>
-
-        Сіздерді сүйікті мультфильмдер,
-        қызықты оқиғалар және ерекше атмосфера
-        күтеді.
-
-    </div>
-
-    <div class="register-box">
-
-        <h3>
-            🎟️ Демо нұсқаға тіркеліп алыңыз!
-        </h3>
-
-        <p style="
-            color:#ddd;
-            line-height:1.6;
-        ">
-
-            Тіркелу үшін TikTok-та
-            бізге өзіңіздің
-            <b>лақап атыңызды</b>
-            жазсаңыз жеткілікті.
-
-            <br><br>
-
-            Дайын болғаннан кейін
-            сізге <b>логин мен құпиясөз</b>
-            беріледі.
-
+        <p style="color:#aaa;margin-bottom:20px;">
+            Мультфильм көру үшін жүйеге кіріңіз
         </p>
 
-        <!-- TikTok аккаунтыңды осы жерге қой -->
-        <a
-            href="https://www.tiktok.com/@cartoon.kazakhstanoff?_r=1&_t=ZS-98vno0xXH8i"
-            target="_blank"
-            class="tiktok-btn"
+        <input
+            type="text"
+            id="login-username"
+            placeholder="Логин"
         >
-            🎵 TikTok-та бізге жазу
+
+        <input
+            type="password"
+            id="login-password"
+            placeholder="Құпия сөз"
+        >
+
+        <button onclick="attemptLogin()">
+            Кіру
+        </button>
+
+        <a
+            href="https://tiktok.com/@senin_tiktok_akkauntyn"
+            target="_blank"
+            class="tiktok-link"
+        >
+            Тіркелмегенсіз бе?
+            Рұқсат алу үшін менің TikTok желіме жазыңыз!
         </a>
 
     </div>
 
-    <p style="
-        margin-top:25px;
-        color:#888;
-        font-size:.8rem;
-    ">
-        Рахмет! ❤️
+</div>
+
+<!-- =====================================================
+     MAIN APP
+===================================================== -->
+
+<div id="app">
+
+<header>
+
+    <div
+        class="logo"
+        onclick="showSection('home')"
+    >
+        MULT архив
+    </div>
+
+    <div class="header-btns">
+
+        <button
+            class="btn btn-rules"
+            onclick="document.getElementById('rules-modal').style.display='flex'"
+        >
+            📜 Ережелер
+        </button>
+
+        <button
+            class="btn btn-live"
+            onclick="showSection('live')"
+        >
+            🔴 Тікелей эфир
+        </button>
+
+        <button
+            id="header-login-btn"
+            class="btn btn-login"
+            onclick="openLogin()"
+        >
+            🔐 Кіру
+        </button>
+
+        <div
+            class="profile-mini"
+            id="profile-mini"
+            onclick="openProfileModal(currentUser.id)"
+        >
+
+            <img
+                id="my-mini-avatar"
+                src="https://via.placeholder.com/40"
+                alt="Avatar"
+            >
+
+            <span id="my-mini-name">
+                User
+            </span>
+
+        </div>
+
+        <button
+            id="logout-btn"
+            class="btn"
+            style="background:#555;display:none;"
+            onclick="logout()"
+        >
+            Шығу
+        </button>
+
+    </div>
+
+</header>
+
+<!-- HOME -->
+
+<div id="home-section">
+
+    <div class="home-title">
+
+        <h1>
+            🎬 Мультфильмдер архиві
+        </h1>
+
+        <p>
+            Қалаған мультфильміңізді таңдаңыз
+        </p>
+
+    </div>
+
+    <div
+        class="mult-container"
+        id="mult-grid"
+    ></div>
+
+</div>
+
+<!-- LIVE -->
+
+<div id="live-section">
+
+    <h2 style="margin-bottom:20px;">
+        🔴 Ресми Тікелей Эфир
+    </h2>
+
+    <div class="live-layout">
+
+        <div class="player-box">
+
+            <p style="color:#aaa;text-align:center;">
+                Бұл жерде бейне ойнатқыш тұрады.
+            </p>
+
+            <div
+                class="slot-badge"
+                style="
+                background:red;
+                padding:5px 15px;
+                font-weight:bold;
+                font-size:1rem;
+                top:10px;
+                left:10px;
+                "
+            >
+                LIVE
+            </div>
+
+        </div>
+
+        <div class="chat-box">
+
+            <div class="chat-header">
+
+                ⚠️ Ескерту:
+                Тікелей эфирде тек музыкалар ойнатылады.
+                Сіз әзірге чатпен сөйлесіп,
+                көңіл көтере аласыз!
+
+            </div>
+
+            <div
+                class="chat-messages"
+                id="chat-messages"
+            ></div>
+
+            <div class="chat-input">
+
+                <input
+                    type="text"
+                    id="chat-input-text"
+                    placeholder="Хабарлама жазыңыз..."
+                    onkeypress="handleChatEnter(event)"
+                >
+
+                <button onclick="sendChatMessage()">
+                    Жіберу
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- =====================================================
+     VIDEO MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="video-modal"
+>
+
+    <div class="modal-content">
+
+        <button
+            class="close-modal"
+            onclick="closeVideoModal()"
+        >
+            ×
+        </button>
+
+        <h2 id="video-title">
+            Мультфильм атауы
+        </h2>
+
+        <div class="video-frame">
+
+            <img
+                id="episode-image"
+                src=""
+                alt="Бөлім суреті"
+            >
+
+            <iframe
+                id="video-iframe"
+                src=""
+                allowfullscreen
+                allow="autoplay; fullscreen"
+            ></iframe>
+
+        </div>
+
+        <h3 class="episodes-title">
+            📺 Бөлімдерді таңдаңыз
+        </h3>
+
+        <div
+            class="episodes-container"
+            id="episodes-container"
+        ></div>
+
+        <div
+            class="video-info"
+            id="video-info"
+        ></div>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     PROFILE MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="profile-modal"
+>
+
+    <div
+        class="modal-content profile-info"
+        style="max-width:400px;"
+    >
+
+        <button
+            class="close-modal"
+            onclick="closeModal('profile-modal')"
+        >
+            ×
+        </button>
+
+        <img
+            id="modal-profile-img"
+            src="https://via.placeholder.com/100"
+            style="
+            width:100px;
+            height:100px;
+            border-radius:50%;
+            border:3px solid white;
+            object-fit:cover;
+            "
+        >
+
+        <h3 id="modal-profile-name">
+            Аты Жөні
+        </h3>
+
+        <p
+            id="modal-profile-role"
+            style="font-weight:bold;"
+        >
+            Қолданушы
+        </p>
+
+        <p>
+            ID:
+            <span id="modal-profile-id">
+                00000
+            </span>
+        </p>
+
+        <div
+            id="upload-section"
+            style="display:none;"
+        >
+
+            <label class="upload-btn">
+
+                Суретті өзгерту
+
+                <input
+                    type="file"
+                    accept="image/*"
+                    style="display:none;"
+                    onchange="uploadAvatar(event)"
+                >
+
+            </label>
+
+        </div>
+
+        <div
+            id="mod-section"
+            class="mod-actions"
+        >
+
+            <p
+                style="
+                color:#ffeb3b;
+                font-size:.9rem;
+                margin-bottom:10px;
+                "
+            >
+                Модерация құралдары:
+            </p>
+
+            <button
+                class="mod-btn btn-mute"
+                onclick="issueMute(60)"
+            >
+                Мут беру (60 сек)
+            </button>
+
+            <button
+                class="mod-btn btn-mute"
+                onclick="issueMute(300)"
+            >
+                Мут (5 мин)
+            </button>
+
+            <button
+                class="mod-btn btn-unmute"
+                onclick="removeMute()"
+            >
+                Мут алу
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     RULES MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="rules-modal"
+>
+
+    <div class="modal-content rules-text">
+
+        <button
+            class="close-modal"
+            onclick="closeModal('rules-modal')"
+        >
+            ×
+        </button>
+
+        <h2
+            style="
+            text-align:center;
+            margin-bottom:15px;
+            "
+        >
+            📜 Құқықтар мен Талаптар
+        </h2>
+
+        <p>
+            Сайт пен чатты қолдану кезінде
+            келесі ережелерді қатаң сақтауыңыз сұралады:
+        </p>
+
+        <h4>
+            1. Чат тәртібі
+        </h4>
+
+        <ul>
+
+            <li>
+                Басқа қолданушыларды балағаттауға,
+                тіл тигізуге қатаң тыйым салынады.
+            </li>
+
+            <li>
+                КАПСЛОКПЕН көп жазуға болмайды.
+            </li>
+
+            <li>
+                Кез-келген түрдегі жарнама,
+                сілтеме жіберуге тыйым салынған.
+            </li>
+
+        </ul>
+
+        <h4>
+            2. Модерация және Жазалау
+        </h4>
+
+        <ul>
+
+            <li>
+                Ережені бұзған жағдайда
+                Модераторлар немесе Разработчик
+                сізге <b>Мут</b> береді.
+            </li>
+
+            <li>
+                Егер мут қате берілсе,
+                модератор оны алып тастай алады.
+            </li>
+
+            <li>
+                <b>Ескерту:</b>
+                Сайт талаптарын шектен тыс бұза берсеңіз,
+                аккаунтыңызға <b>ТҮПКІЛІКТІ БАН</b>
+                берілуі мүмкін.
+            </li>
+
+        </ul>
+
+        <p
+            style="
+            text-align:center;
+            margin-top:20px;
+            color:#aaa;
+            "
+        >
+            Құрметпен, Сайт Әкімшілігі!
+        </p>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     MARQUEE
+===================================================== -->
+
+<div
+    class="owner"
+    id="owner-marquee"
+>
+
+    <p id="marquee-text">
+        Қош келдіңіз!
+        Мұнда үздік мультфильмдер жинақталған.
     </p>
 
 </div>
 
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast"
+></div>
 
 <script>
 
-/* =========================================
-   ЖҰЛДЫЗДАР
-========================================= */
-
-const stars =
-document.getElementById("stars");
-
-for(let i=0;i<60;i++){
-
-    const star =
-    document.createElement("div");
-
-    star.className="star";
-
-    star.style.left =
-        Math.random()*100+"%";
-
-    star.style.top =
-        Math.random()*100+"%";
-
-    star.style.animationDuration =
-        (5+Math.random()*10)+"s";
-
-    star.style.animationDelay =
-        Math.random()*8+"s";
-
-    stars.appendChild(star);
-}
-
-
-/* =========================================
-   ELEMENTS
-========================================= */
-
-const textDisplay =
-document.getElementById("text-display");
-
-const uiContainer =
-document.getElementById("ui-container");
-
-const featurePanel =
-document.getElementById("feature-panel");
-
-const finalScreen =
-document.getElementById("final-screen");
-
-
-/* =========================================
-   БРАУЗЕРДЕГІ ФОНДЫҚ ӘУЕН
-   ЕШҚАНДАЙ MP3 КЕРЕК ЕМЕС
-========================================= */
-
-let audioCtx = null;
-let masterGain = null;
-let musicInterval = null;
-
-function startRandomMusic(){
-
-    try{
-
-        const AudioContext =
-            window.AudioContext ||
-            window.webkitAudioContext;
-
-        if(!AudioContext){
-            console.log("AudioContext қолдау көрсетілмейді.");
-            return;
-        }
-
-        audioCtx = new AudioContext();
-
-        masterGain =
-            audioCtx.createGain();
-
-        masterGain.gain.value = 0.055;
-
-        masterGain.connect(
-            audioCtx.destination
-        );
-
-
-        /*
-            Жайлы, кино-трейлерге ұқсас
-            кездейсоқ әуен
-        */
-
-        const scales = [
-
-            [
-                261.63,
-                293.66,
-                329.63,
-                392.00,
-                440.00,
-                523.25
-            ],
-
-            [
-                220.00,
-                261.63,
-                293.66,
-                329.63,
-                392.00,
-                440.00
-            ],
-
-            [
-                196.00,
-                246.94,
-                293.66,
-                329.63,
-                392.00,
-                493.88
-            ]
-
-        ];
-
-        const scale =
-            scales[
-                Math.floor(
-                    Math.random()*scales.length
-                )
-            ];
-
-
-        let noteIndex =
-            Math.floor(
-                Math.random()*scale.length
-            );
-
-
-        function playNote(){
-
-            if(!audioCtx ||
-               audioCtx.state === "closed"){
-                return;
-            }
-
-
-            const oscillator =
-                audioCtx.createOscillator();
-
-            const gain =
-                audioCtx.createGain();
-
-
-            oscillator.type =
-                Math.random() > .5
-                ? "sine"
-                : "triangle";
-
-
-            /*
-                Нотаны кездейсоқ таңдау
-            */
-
-            const randomOffset =
-                Math.floor(
-                    Math.random()*3
-                ) - 1;
-
-            noteIndex =
-                (noteIndex + randomOffset + scale.length)
-                % scale.length;
-
-
-            oscillator.frequency.value =
-                scale[noteIndex];
-
-
-            const now =
-                audioCtx.currentTime;
-
-
-            gain.gain.setValueAtTime(
-                0.001,
-                now
-            );
-
-            gain.gain.linearRampToValueAtTime(
-                0.18,
-                now + 0.08
-            );
-
-            gain.gain.exponentialRampToValueAtTime(
-                0.001,
-                now + 1.8
-            );
-
-
-            oscillator.connect(gain);
-
-            gain.connect(masterGain);
-
-
-            oscillator.start(now);
-
-            oscillator.stop(
-                now + 1.9
-            );
-
-        }
-
-
-        /*
-            Бірнеше нота бірден
-            жағымды фон береді
-        */
-
-        playNote();
-
-        setTimeout(
-            playNote,
-            350
-        );
-
-        musicInterval =
-            setInterval(
-                playNote,
-                850
-            );
-
-
-    }catch(error){
-
-        console.log(
-            "Музыка іске қосылмады:",
-            error
-        );
+/* =====================================================
+   0. 50 МУЛЬТФИЛЬМНІҢ БАСТЫ СУРЕТТЕРІ
+===================================================== */
+
+const cartoonCovers = {
+    1: "https://tse4.mm.bing.net/th/id/OIP.GjfNBawCJTa_vFpAsXhjGgHaKk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    2: "https://tse3.mm.bing.net/th/id/OIP.YDafp1vIENfvk9q_3_PLWQHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    3: "https://tse2.mm.bing.net/th/id/OIP.tL4cyD41fCViYRtBaNkLkQHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    4: "https://m.media-amazon.com/images/M/MV5BNTM0NDE4NTUtNzYwYi00ZGJhLTgzZDgtMjhmMWFmMDBkY2VlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    5: "https://tse3.mm.bing.net/th/id/OIP._dTTLHAxiwM7tDeU6HX2GgAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    6: "https://tse4.mm.bing.net/th/id/OIP.cU9Ptf54ebkjcCHuxSBslAHaKc?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    7: "https://th.bing.com/th/id/R.fbc72ba53d8d051e76d6dd1be0790529?rik=R3x9JRLPetBCTw&pid=ImgRaw&r=0",
+    8: "https://m.media-amazon.com/images/M/MV5BYzZjOGE1YTgtMGNjMC00ZTM5LTlhMDQtYmEwN2MzOGZlMWQ2XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    9: "https://tse1.mm.bing.net/th/id/OIP.st2zO0hfwjd1Yy0-CXZQ3QHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    10: "https://tse1.mm.bing.net/th/id/OIP.NFrA0LyGezHEKKzMZpNzogHaLG?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    11: "https://tse2.mm.bing.net/th/id/OIP.PUfQGNX6DqBNj-kvhMxurQAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    12: "https://tse2.mm.bing.net/th/id/OIP.k8JH6_hbtbpKMkdfoyHa2wAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    13: "https://tse3.mm.bing.net/th/id/OIP.YMUExe1jOEL8Gx-awR7zEwHaKe?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    14: "https://tse1.mm.bing.net/th/id/OIP.-UPet6dtMTHDZKoxjuMxQQHaJc?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    15: "https://tse4.mm.bing.net/th/id/OIP.f6TlVW7mCZ6coCyqrVWn1gHaK5?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    16: "https://th.bing.com/th/id/OIP.7umuwBc0zdtJZYXOfyoATQHaKl?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3",
+    17: "https://tse1.mm.bing.net/th/id/OIP._xZTYLp-Yu1Y-1K-Wm0VpAHaKd?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    18: "https://tse3.mm.bing.net/th/id/OIP.dfYF9butd6WaGtzA52rMkwHaJ4?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    19: "https://th.bing.com/th/id/R.2352b802a00387988713802f24ab0dad?rik=egU5G%2f49QK9xMQ&pid=ImgRaw&r=0",
+    20: "https://tse2.mm.bing.net/th/id/OIP.8ZS8DbBn05KBghNt76H-CQHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    21: "https://tse4.mm.bing.net/th/id/OIP.gPELJNMPTfOhuvhIIjECowAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    22: "https://images.justwatch.com/poster/150015167/s718/season-1.jpg",
+    23: "https://tse2.mm.bing.net/th/id/OIP.bsWIyo5JCR0UbJxEwMMvvAHaKb?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    24: "https://tse3.mm.bing.net/th/id/OIP.pp3p_OrYpU9q1DgKWGKWNwHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    25: "https://tse3.mm.bing.net/th/id/OIP.I14LrE8iG0PrOS8tSFaPQgHaKk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    26: "https://th.bing.com/th/id/R.ed048eeb156e0e7de4329511e5064d21?rik=GOa6bUnxhcMaQg&pid=ImgRaw&r=0",
+    27: "https://th.bing.com/th/id/R.bc27808654f382d1db918948d71f1ec7?rik=DQ6HsXjaB2KJsQ&pid=ImgRaw&r=0",
+    28: "https://tse1.mm.bing.net/th/id/OIP.MevPmrAo4XNliZq7SEVQKQHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    29: "https://images.justwatch.com/poster/238602786/s718/season-2.jpg",
+    30: "https://th.bing.com/th/id/R.027cb63b232269060396baf9d1e97365?rik=gXSJnFYfaL2oXA&pid=ImgRaw&r=0",
+    31: "https://image.tmdb.org/t/p/original/dOczP2ymeydPr3590PgLixFYojh.jpg",
+    32: "https://irecommend.ru/sites/default/files/product-images/37339/T5yBvlpnvX2zR60Mlrj5ag.jpg",
+    33: "https://tse1.mm.bing.net/th/id/OIP.TaPZjDquiJZp-hgbQ2Z3HAHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    34: "https://fontmeme.com/images/Mickey-Mouse-Clubhouse-FONT.jpg",
+    35: "https://tse1.mm.bing.net/th/id/OIP.3p3vGNWwqjcFdVuKsD13YAAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    36: "https://photos.tf1.fr/1200/0/vignette-portrait-febe9f-cc14a5-0@1x.jpg",
+    37: "https://tse4.mm.bing.net/th/id/OIP.nkt7UHjbdNW_F_PspAUergHaKz?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    38: "https://tse3.mm.bing.net/th/id/OIP.zYx9uPeFnmw6wzygAkDhYgHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    39: "https://tse3.mm.bing.net/th/id/OIP.oTeV9lo8H1TYIRBZ0wp6wwHaKf?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    40: "https://tse4.mm.bing.net/th/id/OIP.b_Ae1ba2I9vhnNxFIf9uiAHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    41: "https://tse2.mm.bing.net/th/id/OIP.cy-DxCsRJ3s0SLJCzIG01wHaNK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    42: "https://i.pinimg.com/736x/d4/58/c4/d458c48f4187942fddc2b91b7e70f15c.jpg",
+    43: "https://m.media-amazon.com/images/M/MV5BM2MwMTg3ZjAtZWY2YS00MWYwLWExYmQtNGZiYjcyOWNmZDJhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    44: "https://tse2.mm.bing.net/th/id/OIP.-draqsUQWOTsdrUz_XzCjgHaLG?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    45: "https://tse2.mm.bing.net/th/id/OIP.S--ciC1M-hY40LkDwLuetAAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    46: "https://cdn.kinocheck.com/i/5arzr7hwhm.jpg",
+    47: "https://tse3.mm.bing.net/th/id/OIP.QiP380-LWNyvt1v2j5LOZQHaKT?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    48: "https://tse1.mm.bing.net/th/id/OIP.yjbSzhA5SbxPKXuvz5Ul-QHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    49: "https://static1.colliderimages.com/wordpress/wp-content/uploads/sharedimages/2024/04/spongebob-poster.jpeg",
+    50: "https://tse4.mm.bing.net/th/id/OIP.CVCiWODi2I-ZubROdfDXUQHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+};
+
+
+/* =====================================================
+   1. USERS DATABASE
+===================================================== */
+
+const usersDB = {
+
+    "askhat_admin": {
+        password: "admin",
+        name: "Асхат S.",
+        role: "Разработчик сайта",
+        id: "00001"
+    },
+
+    "moderator": {
+        password: "mod",
+        name: "Құралай",
+        role: "Модератор",
+        id: "00002"
+    },
+
+    "user1": {
+        password: "123",
+        name: "Айдар",
+        role: "Қолданушы",
+        id: "00003"
+    }
+
+};
+
+
+/* =====================================================
+   2. 50 МУЛЬТФИЛЬМ
+   АТАУЛАРЫ ДҰРЫСТАЛДЫ
+===================================================== */
+
+const cartoonNames = [
+
+    "Зак дауыл",
+    "Джекичан",
+    "Питер Пэн",
+    "Фархат",
+    "Виспер",
+    "Винкстер клубы 2",
+    "Қайсар Сері",
+    "Диего",
+    "Дара және оның достары",
+    "Құрбылар",
+    "Тобот",
+    "Перси және оның достары",
+    "Қағаздар",
+    "Айдаһар Дигби",
+    "Бакуган",
+    "Сиқырлы Шайқас",
+    "Винкстер Клубы 1",
+    "Жер Қорғаушылары",
+    "Робот Пойыздар",
+    "Ниндзя Тасбақалары",
+    "Жеңімпаз Жеткіншектер",
+    "Мен және менің роботым",
+    "Жүйріктер Сайысы",
+    "Желмен Жарысқандар",
+    "Сүйкімді Қонжықтар",
+    "Достық жеңілмейтін күш",
+    "Леди Баг және Супер Мысық",
+    "Динофроз",
+    "Робот Пойыздар 2",
+    "Айдаһар мінген шабандоздар",
+    "БатылБалақай Галактика",
+    "Көліктер: Мэтрдің оқиғасы",
+    "Уми Зуми Командасы",
+    "Микки Маус Клубы",
+    "Нильс Холгерсон",
+    "Лесси",
+    "Сисси",
+    "Қарақшы мен Капитан",
+    "Блинки Билл",
+    "Мияның ертегі әлемі",
+    "Сиқырлы Шам",
+    "Монстр Хай",
+    "Еріншектер Елі",
+    "Сиқырлы Сақшылар",
+    "Экстрималды Футбол",
+    "Хайди",
+    "Трансформерлер: Құтқарушы Боттар",
+    "Венди",
+    "Спанч Боб Шаршы Шалбар",
+    "София Ханшайым"
+
+];
+
+const cartoonsData = {};
+
+for (let i = 1; i <= 50; i++) {
+
+    const name = cartoonNames[i - 1];
+
+    const episodeCount =
+        i % 2 === 0
+            ? 25
+            : 30;
+
+    cartoonsData[name] = [];
+
+    for (
+        let ep = 1;
+        ep <= episodeCount;
+        ep++
+    ) {
+
+        cartoonsData[name].push({
+
+            epName:
+                ep + "-бөлім",
+
+            url:
+                "https://www.youtube.com/embed/dQw4w9WgXcQ",
+
+            image:
+                "https://picsum.photos/800/450?random=" +
+                (i * 100 + ep)
+
+        });
 
     }
 
 }
 
 
-/* =========================================
-   ТРЕЙЛЕР СЦЕНАРИЙІ
-========================================= */
+/* =====================================================
+   3. VARIABLES
+===================================================== */
 
-const script = [
+let currentUser = null;
 
-    {
-        time:1000,
-        duration:3000,
-        text:
-        "Балалық шақ..."
-    },
+let currentProfileTargetId = null;
 
-    {
-        time:5000,
-        duration:5500,
-        text:
-        "Сүйікті мультфильмдерімізді асыға күткен,<br>"+
-        "әр жаңа оқиғаға қуанып,<br>"+
-        "қиял әлеміне саяхаттаған ерекше кезең."
-    },
+let selectedCartoon = null;
 
-    {
-        time:11500,
-        duration:4000,
-        text:
-        "Ал енді сол сезімді<br>"+
-        "<span class='yellow'>қайта сезінуге дайынсыз ба?</span>"
-    },
+let chatMessages =
+    JSON.parse(
+        localStorage.getItem("mult_chat")
+    ) || [];
 
-    {
-        time:16500,
-        duration:5000,
-        text:
-        "<span class='yellow'>MULT архив</span><br>"+
-        "балалық шақтың ең қызықты сәттерін<br>"+
-        "бір жерге жинайтын ерекше әлем."
-    },
+let mutes =
+    JSON.parse(
+        localStorage.getItem("mult_mutes")
+    ) || {};
 
-    {
-        time:22500,
-        duration:6500,
-        text:
-        "Демо нұсқада сіздерді<br>"+
-        "<span class='yellow'>әр мультфильмнің бір бөлімі</span>,<br>"+
-        "<span class='pink'>тікелей эфир</span> және<br>"+
-        "<span class='cyan'>қызықты чат</span> күтеді."
-    },
 
-    {
-        time:29500,
-        duration:4000,
-        text:
-        "Ал бұл әлі<br>"+
-        "<span class='yellow'>басы ғана...</span>"
-    },
+/* =====================================================
+   4. MOTIVATIONS
+===================================================== */
 
-    {
-        time:34500,
-        duration:4500,
-        text:
-        "Мультфильмдер әлемі.<br>"+
-        "Тікелей эфир.<br>"+
-        "Онлайн чат.<br>"+
-        "Жеке профиль."
-    },
+const motivations = [
 
-    {
-        time:40000,
-        duration:4000,
-        text:
-        "Бұл — жай ғана сайт емес."
-    },
+    "Қош келдіңіз! Мұнда сізді қызықты мультфильмдер күтеді.",
 
-    {
-        time:44500,
-        duration:4500,
-        text:
-        "Бұл — <span class='yellow'>балалық шаққа</span><br>"+
-        "жасалған шағын саяхат."
-    },
+    "Ережелерді сақтаңыз, құрметті қолданушы!",
 
-    {
-        time:49500,
-        duration:4500,
-        text:
-        "Өткенге бір сәтке оралып...<br>"+
-        "<span class='yellow'>сүйікті мультфильмдеріңізді қайта көріңіз.</span>"
-    }
+    "Асхат S. ұсынады: Тек сапалы қазақша контент!",
+
+    "MULT архив — мультфильмдер әлеміне қош келдіңіз! 🍿",
+
+    "50 мультфильм және жүздеген бөлім сіздерді күтуде!"
 
 ];
 
 
-/* =========================================
-   START TRAILER
-========================================= */
+/* =====================================================
+   5. PAGE LOAD
+   Басты бетке кіру жылдамдатылды
+===================================================== */
 
-let trailerStarted = false;
+window.addEventListener(
+    "DOMContentLoaded",
+    function() {
 
-function startTrailer(){
+        /*
+           Мультфильмдерді бірден шығару
+        */
 
-    if(trailerStarted){
-        return;
+        generateCartoons();
+
+        renderChat();
+
+        const savedUser =
+            localStorage.getItem("mult_user");
+
+        if (savedUser) {
+
+            try {
+
+                currentUser =
+                    JSON.parse(savedUser);
+
+                if (
+                    usersDB[
+                        currentUser.username
+                    ]
+                ) {
+
+                    currentUser.role =
+                        usersDB[
+                            currentUser.username
+                        ].role;
+
+                }
+
+                updateHeader();
+
+            }
+
+            catch (error) {
+
+                localStorage.removeItem(
+                    "mult_user"
+                );
+
+            }
+
+        }
+
+        /*
+           Loading тек 0.3 секунд
+        */
+
+        setTimeout(
+            function() {
+
+                const welcome =
+                    document.getElementById(
+                        "welcome-screen"
+                    );
+
+                welcome.classList.add(
+                    "hide"
+                );
+
+                setTimeout(
+                    function() {
+
+                        welcome.style.display =
+                            "none";
+
+                    },
+                    250
+                );
+
+                startMarquee();
+
+            },
+            300
+        );
+
     }
-
-    trailerStarted = true;
-
-
-    /* START SCREEN ЖОЙЫЛАДЫ */
-
-    document
-        .getElementById("start-screen")
-        .style.display="none";
+);
 
 
-    /*
-        Браузер пайдаланушының
-        батырманы басқан сәтінде
-        аудиоға рұқсат береді.
-    */
+/* =====================================================
+   6. LOGIN
+===================================================== */
 
-    startRandomMusic();
+function openLogin() {
 
+    document.getElementById(
+        "login-screen"
+    ).style.display = "flex";
 
-    /* =====================================
-       СЦЕНАРИЙ
-    ===================================== */
+    setTimeout(
+        function() {
 
-    script.forEach(scene=>{
+            document
+                .getElementById(
+                    "login-username"
+                )
+                .focus();
 
-        setTimeout(()=>{
-
-            showText(scene.text);
-
-
-            setTimeout(()=>{
-
-                textDisplay
-                    .classList
-                    .remove("active");
-
-                textDisplay
-                    .classList
-                    .add("exit");
-
-            },scene.duration-600);
-
-
-        },scene.time);
-
-    });
-
-
-    /* =====================================
-       DEMO UI
-    ===================================== */
-
-    setTimeout(()=>{
-
-        uiContainer
-            .classList
-            .add("show");
-
-    },22500);
-
-
-    /* =====================================
-       FEATURES
-    ===================================== */
-
-    setTimeout(()=>{
-
-        featurePanel
-            .classList
-            .add("show");
-
-    },30000);
-
-
-    /* =====================================
-       UI ӨШІРУ
-    ===================================== */
-
-    setTimeout(()=>{
-
-        uiContainer
-            .classList
-            .remove("show");
-
-        featurePanel
-            .classList
-            .remove("show");
-
-    },48000);
-
-
-    /* =====================================
-       FINAL SCREEN
-    ===================================== */
-
-    setTimeout(()=>{
-
-        finalScreen
-            .classList
-            .add("show");
-
-    },55000);
+        },
+        100
+    );
 
 }
 
 
-/* =========================================
-   TEXT SHOW
-========================================= */
+function closeLogin() {
 
-function showText(text){
+    document.getElementById(
+        "login-screen"
+    ).style.display = "none";
 
-    textDisplay
-        .classList
-        .remove(
-            "active",
-            "exit"
+}
+
+
+function attemptLogin() {
+
+    const userInp =
+        document
+        .getElementById(
+            "login-username"
+        )
+        .value
+        .trim();
+
+    const passInp =
+        document
+        .getElementById(
+            "login-password"
+        )
+        .value
+        .trim();
+
+    if (
+        usersDB[userInp] &&
+        usersDB[userInp].password === passInp
+    ) {
+
+        currentUser = {
+
+            ...usersDB[userInp],
+
+            username:
+                userInp
+
+        };
+
+        localStorage.setItem(
+            "mult_user",
+            JSON.stringify(
+                currentUser
+            )
         );
 
-    textDisplay.innerHTML =
+        updateHeader();
+
+        closeLogin();
+
+        showToast(
+            "✅ Сәтті кірдіңіз!",
+            "success"
+        );
+
+        if (selectedCartoon) {
+
+            const title =
+                selectedCartoon;
+
+            selectedCartoon = null;
+
+            setTimeout(
+                function() {
+
+                    openVideoModal(
+                        title
+                    );
+
+                },
+                300
+            );
+
+        }
+
+    }
+
+    else {
+
+        showToast(
+            "❌ Логин немесе құпиясөз қате!",
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   7. LOGOUT
+===================================================== */
+
+function logout() {
+
+    localStorage.removeItem(
+        "mult_user"
+    );
+
+    currentUser = null;
+
+    updateHeader();
+
+    showSection("home");
+
+    showToast(
+        "Сіз жүйеден шықтыңыз.",
+        "success"
+    );
+
+}
+
+
+/* =====================================================
+   8. HEADER UPDATE
+===================================================== */
+
+function updateHeader() {
+
+    const loginBtn =
+        document.getElementById(
+            "header-login-btn"
+        );
+
+    const profile =
+        document.getElementById(
+            "profile-mini"
+        );
+
+    const logoutBtn =
+        document.getElementById(
+            "logout-btn"
+        );
+
+    if (currentUser) {
+
+        loginBtn.style.display =
+            "none";
+
+        profile.style.display =
+            "flex";
+
+        logoutBtn.style.display =
+            "block";
+
+        document.getElementById(
+            "my-mini-name"
+        ).innerText =
+            currentUser.name;
+
+        document.getElementById(
+            "my-mini-avatar"
+        ).src =
+            getAvatar(
+                currentUser.id
+            );
+
+    }
+
+    else {
+
+        loginBtn.style.display =
+            "block";
+
+        profile.style.display =
+            "none";
+
+        logoutBtn.style.display =
+            "none";
+
+    }
+
+}
+
+
+/* =====================================================
+   9. GENERATE 50 CARTOONS
+===================================================== */
+
+function generateCartoons() {
+
+    const grid =
+        document.getElementById(
+            "mult-grid"
+        );
+
+    grid.innerHTML = "";
+
+    const multNames =
+        Object.keys(
+            cartoonsData
+        );
+
+    const fragment =
+        document.createDocumentFragment();
+
+    multNames.forEach(
+        function(name, index) {
+
+            const cartoonId =
+                index + 1;
+
+            const episodeCount =
+                cartoonsData[name].length;
+
+            const coverSrc =
+                (
+                    cartoonCovers[cartoonId] &&
+                    cartoonCovers[cartoonId] !== ""
+                )
+                    ? cartoonCovers[cartoonId]
+                    : "https://picsum.photos/300/400?random=" +
+                      (index + 100);
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+            card.className =
+                "mult-card";
+
+            card.innerHTML = `
+
+                <span class="slot-badge">
+                    Слот ${cartoonId}
+                </span>
+
+                <span class="episode-count">
+                    ${episodeCount} бөлім
+                </span>
+
+                <img
+                    src="${coverSrc}"
+                    alt="${name}"
+                    loading="lazy"
+                >
+
+                <h3>
+                    ${name}
+                </h3>
+
+                <button
+                    class="watch-btn"
+                >
+                    ▶ Мультфильм көру
+                </button>
+
+            `;
+
+            card
+                .querySelector(
+                    ".watch-btn"
+                )
+                .addEventListener(
+                    "click",
+                    function(event) {
+
+                        event.stopPropagation();
+
+                        watchCartoon(
+                            name
+                        );
+
+                    }
+                );
+
+            card.addEventListener(
+                "click",
+                function() {
+
+                    watchCartoon(
+                        name
+                    );
+
+                }
+            );
+
+            fragment.appendChild(
+                card
+            );
+
+        }
+    );
+
+    grid.appendChild(
+        fragment
+    );
+
+}
+
+
+/* =====================================================
+   10. WATCH CARTOON
+===================================================== */
+
+function watchCartoon(name) {
+
+    if (!currentUser) {
+
+        selectedCartoon =
+            name;
+
+        showToast(
+            "🔐 Мультфильм көру үшін жүйеге кіруіңіз керек!",
+            "error"
+        );
+
+        setTimeout(
+            function() {
+
+                openLogin();
+
+            },
+            400
+        );
+
+        return;
+
+    }
+
+    openVideoModal(
+        name
+    );
+
+}
+
+
+/* =====================================================
+   11. VIDEO MODAL
+===================================================== */
+
+function openVideoModal(title) {
+
+    if (!currentUser) {
+
+        selectedCartoon =
+            title;
+
+        openLogin();
+
+        return;
+
+    }
+
+    document.getElementById(
+        "video-title"
+    ).innerText =
+        title;
+
+
+    const epsContainer =
+        document.getElementById(
+            "episodes-container"
+        );
+
+
+    const iframe =
+        document.getElementById(
+            "video-iframe"
+        );
+
+
+    const episodeImage =
+        document.getElementById(
+            "episode-image"
+        );
+
+
+    const videoInfo =
+        document.getElementById(
+            "video-info"
+        );
+
+
+    epsContainer.innerHTML = "";
+
+    iframe.src = "";
+
+    episodeImage.src = "";
+
+    episodeImage.style.display =
+        "none";
+
+    iframe.style.display =
+        "block";
+
+
+    const episodes =
+        cartoonsData[title] || [];
+
+
+    if (episodes.length === 0) {
+
+        epsContainer.innerHTML =
+            "<p style='color:#aaa;'>Бөлімдер жоқ.</p>";
+
+    }
+
+    else {
+
+        episodes.forEach(
+            function(ep, index) {
+
+                const btn =
+                    document.createElement(
+                        "button"
+                    );
+
+                btn.className =
+                    "ep-btn";
+
+                btn.innerText =
+                    ep.epName;
+
+
+                btn.onclick =
+                    function() {
+
+                        document
+                            .querySelectorAll(
+                                ".ep-btn"
+                            )
+                            .forEach(
+                                function(b) {
+
+                                    b.classList.remove(
+                                        "active"
+                                    );
+
+                                }
+                            );
+
+
+                        btn.classList.add(
+                            "active"
+                        );
+
+
+                        iframe.src =
+                            ep.url;
+
+
+                        if (
+                            ep.image &&
+                            ep.image.trim() !== ""
+                        ) {
+
+                            episodeImage.src =
+                                ep.image;
+
+                            episodeImage.style.display =
+                                "block";
+
+                        }
+
+                        else {
+
+                            episodeImage.src =
+                                "";
+
+                            episodeImage.style.display =
+                                "none";
+
+                        }
+
+
+                        videoInfo.innerText =
+                            title +
+                            " • " +
+                            ep.epName;
+
+                    };
+
+
+                epsContainer.appendChild(
+                    btn
+                );
+
+            }
+        );
+
+
+        setTimeout(
+            function() {
+
+                if (
+                    epsContainer.firstChild
+                ) {
+
+                    epsContainer
+                        .firstChild
+                        .click();
+
+                }
+
+            },
+            50
+        );
+
+    }
+
+
+    videoInfo.innerText =
+        title +
+        " • " +
+        episodes.length +
+        " бөлім";
+
+
+    document.getElementById(
+        "video-modal"
+    ).style.display =
+        "flex";
+
+}
+
+
+/* =====================================================
+   12. CLOSE VIDEO
+===================================================== */
+
+function closeVideoModal() {
+
+    document.getElementById(
+        "video-iframe"
+    ).src = "";
+
+    document.getElementById(
+        "episode-image"
+    ).src = "";
+
+    document.getElementById(
+        "episode-image"
+    ).style.display =
+        "none";
+
+    closeModal(
+        "video-modal"
+    );
+
+}
+
+
+/* =====================================================
+   13. GENERIC MODAL
+===================================================== */
+
+function closeModal(id) {
+
+    document.getElementById(
+        id
+    ).style.display =
+        "none";
+
+}
+
+
+/* =====================================================
+   14. PROFILE
+===================================================== */
+
+function openProfileModal(userId) {
+
+    if (!currentUser) {
+
+        showToast(
+            "🔐 Профильді көру үшін жүйеге кіріңіз!",
+            "error"
+        );
+
+        openLogin();
+
+        return;
+
+    }
+
+    currentProfileTargetId =
+        userId;
+
+
+    const userObj =
+        Object.values(
+            usersDB
+        ).find(
+            u =>
+                u.id ===
+                userId
+        );
+
+
+    if (!userObj)
+        return;
+
+
+    document.getElementById(
+        "modal-profile-img"
+    ).src =
+        getAvatar(
+            userId
+        );
+
+
+    document.getElementById(
+        "modal-profile-name"
+    ).innerText =
+        userObj.name;
+
+
+    document.getElementById(
+        "modal-profile-id"
+    ).innerText =
+        userId;
+
+
+    const roleEl =
+        document.getElementById(
+            "modal-profile-role"
+        );
+
+
+    roleEl.innerText =
+        userObj.role;
+
+    roleEl.className = "";
+
+
+    if (
+        userObj.role ===
+        "Разработчик сайта"
+    ) {
+
+        roleEl.classList.add(
+            "role-dev"
+        );
+
+    }
+
+
+    if (
+        userObj.role ===
+        "Модератор"
+    ) {
+
+        roleEl.classList.add(
+            "role-mod"
+        );
+
+    }
+
+
+    document.getElementById(
+        "upload-section"
+    ).style.display =
+
+        userId ===
+        currentUser.id
+
+            ? "block"
+            : "none";
+
+
+    const canMod =
+        currentUser.role ===
+        "Разработчик сайта" ||
+        currentUser.role ===
+        "Модератор";
+
+
+    const isNotSelf =
+        userId !==
+        currentUser.id;
+
+
+    const targetIsNotDev =
+        userObj.role !==
+        "Разработчик сайта";
+
+
+    document.getElementById(
+        "mod-section"
+    ).style.display =
+
+        canMod &&
+        isNotSelf &&
+        targetIsNotDev
+
+            ? "block"
+            : "none";
+
+
+    document.getElementById(
+        "profile-modal"
+    ).style.display =
+        "flex";
+
+}
+
+
+/* =====================================================
+   15. AVATAR
+===================================================== */
+
+function uploadAvatar(event) {
+
+    const file =
+        event.target.files[0];
+
+    if (!file)
+        return;
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+        function(e) {
+
+            const base64Data =
+                e.target.result;
+
+
+            localStorage.setItem(
+                "avatar_" +
+                currentUser.id,
+                base64Data
+            );
+
+
+            document.getElementById(
+                "modal-profile-img"
+            ).src =
+                base64Data;
+
+
+            document.getElementById(
+                "my-mini-avatar"
+            ).src =
+                base64Data;
+
+
+            renderChat();
+
+        };
+
+
+    reader.readAsDataURL(
+        file
+    );
+
+}
+
+
+function getAvatar(userId) {
+
+    return (
+
+        localStorage.getItem(
+            "avatar_" +
+            userId
+        )
+
+        ||
+
+        "https://via.placeholder.com/100"
+
+    );
+
+}
+
+
+/* =====================================================
+   16. SECTION
+===================================================== */
+
+function showSection(section) {
+
+    document.getElementById(
+        "home-section"
+    ).style.display =
+
+        section === "home"
+            ? "block"
+            : "none";
+
+
+    document.getElementById(
+        "live-section"
+    ).style.display =
+
+        section === "live"
+            ? "block"
+            : "none";
+
+
+    if (section === "live") {
+
+        setTimeout(
+            function() {
+
+                const chat =
+                    document.getElementById(
+                        "chat-messages"
+                    );
+
+                chat.scrollTop =
+                    chat.scrollHeight;
+
+            },
+            100
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   17. CHAT ENTER
+===================================================== */
+
+function handleChatEnter(e) {
+
+    if (
+        e.key ===
+        "Enter"
+    ) {
+
+        sendChatMessage();
+
+    }
+
+}
+
+
+/* =====================================================
+   18. SEND CHAT MESSAGE
+===================================================== */
+
+function sendChatMessage() {
+
+    if (!currentUser) {
+
+        showToast(
+            "🔐 Чатқа жазу үшін жүйеге кіруіңіз керек!",
+            "error"
+        );
+
+        openLogin();
+
+        return;
+
+    }
+
+
+    mutes =
+        JSON.parse(
+            localStorage.getItem(
+                "mult_mutes"
+            )
+        ) || {};
+
+
+    if (
+        mutes[currentUser.id] &&
+        Date.now() <
+        mutes[currentUser.id]
+    ) {
+
+        const leftSecs =
+            Math.ceil(
+                (
+                    mutes[
+                        currentUser.id
+                    ] -
+                    Date.now()
+                ) / 1000
+            );
+
+
+        showToast(
+            "🚫 Сізге мут берілген! " +
+            leftSecs +
+            " секунд күтіңіз.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const inp =
+        document.getElementById(
+            "chat-input-text"
+        );
+
+
+    const text =
+        inp.value.trim();
+
+
+    if (!text)
+        return;
+
+
+    addMessageToChat({
+
+        type: "user",
+
+        id:
+            currentUser.id,
+
+        name:
+            currentUser.name,
+
+        role:
+            currentUser.role,
+
+        text:
+            text,
+
+        time:
+            new Date()
+            .toLocaleTimeString()
+            .slice(0,5)
+
+    });
+
+
+    inp.value = "";
+
+}
+
+
+/* =====================================================
+   19. MUTE
+===================================================== */
+
+function issueMute(seconds) {
+
+    if (!currentProfileTargetId)
+        return;
+
+
+    mutes =
+        JSON.parse(
+            localStorage.getItem(
+                "mult_mutes"
+            )
+        ) || {};
+
+
+    mutes[
+        currentProfileTargetId
+    ] =
+        Date.now() +
+        seconds * 1000;
+
+
+    localStorage.setItem(
+        "mult_mutes",
+        JSON.stringify(
+            mutes
+        )
+    );
+
+
+    const targetUser =
+        Object.values(
+            usersDB
+        ).find(
+            u =>
+                u.id ===
+                currentProfileTargetId
+        );
+
+
+    addMessageToChat({
+
+        type: "system",
+
+        text:
+            `${currentUser.role} ` +
+            `${currentUser.name}, ` +
+            `${targetUser.name} қолданушысына ` +
+            `${seconds} секундқа мут берді.`
+
+    });
+
+
+    showToast(
+        targetUser.name +
+        " қолданушысына мут берілді.",
+        "success"
+    );
+
+
+    closeModal(
+        "profile-modal"
+    );
+
+}
+
+
+/* =====================================================
+   20. REMOVE MUTE
+===================================================== */
+
+function removeMute() {
+
+    if (!currentProfileTargetId)
+        return;
+
+
+    mutes =
+        JSON.parse(
+            localStorage.getItem(
+                "mult_mutes"
+            )
+        ) || {};
+
+
+    delete mutes[
+        currentProfileTargetId
+    ];
+
+
+    localStorage.setItem(
+        "mult_mutes",
+        JSON.stringify(
+            mutes
+        )
+    );
+
+
+    const targetUser =
+        Object.values(
+            usersDB
+        ).find(
+            u =>
+                u.id ===
+                currentProfileTargetId
+        );
+
+
+    addMessageToChat({
+
+        type: "system",
+
+        text:
+            `✅ ${currentUser.role} ` +
+            `${currentUser.name}, ` +
+            `${targetUser.name} қолданушысынан ` +
+            `мутты алып тастады.`
+
+    });
+
+
+    showToast(
+        "Мут сәтті алынды.",
+        "success"
+    );
+
+
+    closeModal(
+        "profile-modal"
+    );
+
+}
+
+
+/* =====================================================
+   21. ADD CHAT
+===================================================== */
+
+function addMessageToChat(msgObj) {
+
+    chatMessages.push(
+        msgObj
+    );
+
+
+    if (
+        chatMessages.length >
+        100
+    ) {
+
+        chatMessages.shift();
+
+    }
+
+
+    localStorage.setItem(
+        "mult_chat",
+        JSON.stringify(
+            chatMessages
+        )
+    );
+
+
+    renderChat();
+
+}
+
+
+/* =====================================================
+   22. RENDER CHAT
+===================================================== */
+
+function renderChat() {
+
+    const chatBox =
+        document.getElementById(
+            "chat-messages"
+        );
+
+
+    if (!chatBox)
+        return;
+
+
+    chatBox.innerHTML = "";
+
+
+    if (
+        chatMessages.length ===
+        0
+    ) {
+
+        chatBox.innerHTML = `
+
+            <div
+                class="system-msg"
+            >
+                👋 Чатқа қош келдіңіз!
+            </div>
+
+        `;
+
+    }
+
+
+    chatMessages.forEach(
+        function(msg) {
+
+            if (
+                msg.type ===
+                "system"
+            ) {
+
+                chatBox.innerHTML += `
+
+                    <div
+                        class="system-msg"
+                    >
+                        ${escapeHTML(msg.text)}
+                    </div>
+
+                `;
+
+            }
+
+            else {
+
+                let roleClass = "";
+
+
+                if (
+                    msg.role ===
+                    "Разработчик сайта"
+                ) {
+
+                    roleClass =
+                        "role-dev";
+
+                }
+
+
+                if (
+                    msg.role ===
+                    "Модератор"
+                ) {
+
+                    roleClass =
+                        "role-mod";
+
+                }
+
+
+                const avatarUrl =
+                    getAvatar(
+                        msg.id
+                    );
+
+
+                chatBox.innerHTML += `
+
+                    <div
+                        class="msg-item"
+                    >
+
+                        <img
+                            src="${avatarUrl}"
+                            class="msg-avatar"
+                            onclick="openProfileModal('${msg.id}')"
+                        >
+
+                        <div>
+
+                            <div
+                                class="msg-name ${roleClass}"
+                                onclick="openProfileModal('${msg.id}')"
+                            >
+
+                                ${escapeHTML(msg.name)}
+
+                                ${
+                                    msg.role ===
+                                    "Разработчик сайта"
+                                    ? " 👑"
+                                    : ""
+                                }
+
+                            </div>
+
+                            <div
+                                class="msg-content"
+                            >
+
+                                ${escapeHTML(msg.text)}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+    );
+
+
+    chatBox.scrollTop =
+        chatBox.scrollHeight;
+
+}
+
+
+/* =====================================================
+   23. SECURITY
+===================================================== */
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+
+    div.textContent =
         text;
 
-    setTimeout(()=>{
 
-        textDisplay
-            .classList
-            .add("active");
+    return div.innerHTML;
 
-    },50);
+}
+
+
+/* =====================================================
+   24. MARQUEE
+===================================================== */
+
+let quoteIndex = 0;
+
+
+function startMarquee() {
+
+    const marqueeEl =
+        document.getElementById(
+            "marquee-text"
+        );
+
+
+    setInterval(
+        function() {
+
+            quoteIndex =
+                (
+                    quoteIndex + 1
+                ) %
+                motivations.length;
+
+
+            marqueeEl.innerText =
+                motivations[
+                    quoteIndex
+                ];
+
+        },
+        15000
+    );
+
+}
+
+
+/* =====================================================
+   25. TOAST
+===================================================== */
+
+let toastTimer;
+
+
+function showToast(
+    message,
+    type = "success"
+) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.innerText =
+        message;
+
+
+    toast.className =
+        "toast " +
+        type +
+        " show";
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            function() {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            3000
+        );
 
 }
 
